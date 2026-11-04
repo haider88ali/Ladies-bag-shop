@@ -1,0 +1,670 @@
+[
+  {
+    "name": "Victoria - Oxblood Crocodile Textured Micro Bag",
+    "slug": "victoria-oxblood-crocodile-textured-micro-bag",
+    "description": "A crocodile textured handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions.",
+    "price": 18500.0,
+    "category": "Mini Bags",
+    "color": "Oxblood",
+    "color_variants": [
+      "#4A0E17"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-oxblood-crocodile-textured-micro-bag-1.jpg",
+      "/storage/products/gomila/victoria-oxblood-crocodile-textured-micro-bag-2.jpg",
+      "/storage/products/gomila/victoria-oxblood-crocodile-textured-micro-bag-3.jpg",
+      "/storage/products/gomila/victoria-oxblood-crocodile-textured-micro-bag-4.jpg"
+    ],
+    "is_new": true,
+    "is_featured": false
+  },
+  {
+    "name": "Ariana - Black Crocodile Textured Faux Leather Handbag",
+    "slug": "ariana-black-crocodile-textured-faux-leather-hand-bag",
+    "description": "A handcrafted bag with glossy crocodile texture, structured shape, sturdy handles, and fine stitching for a sophisticated look.",
+    "price": 50000.0,
+    "category": "Shoulder Bags",
+    "color": "Black",
+    "color_variants": [
+      "#111111"
+    ],
+    "images": [
+      "/storage/products/gomila/ariana-black-crocodile-textured-faux-leather-hand-bag-1.jpg",
+      "/storage/products/gomila/ariana-black-crocodile-textured-faux-leather-hand-bag-2.jpg",
+      "/storage/products/gomila/ariana-black-crocodile-textured-faux-leather-hand-bag-3.jpg",
+      "/storage/products/gomila/ariana-black-crocodile-textured-faux-leather-hand-bag-4.jpg"
+    ],
+    "is_new": true,
+    "is_featured": false
+  },
+  {
+    "name": "Ariana - Blush Pink Leather Handbag",
+    "slug": "ariana-blush-pink-faux-leather-hand-bag",
+    "description": "A finely crafted bag featuring refined stitching, a structured silhouette, spacious compartments, and elegant detailing, designed for effortless organization and timeless sophistication.",
+    "price": 50000.0,
+    "category": "Shoulder Bags",
+    "color": "Blush Pink",
+    "color_variants": [
+      "#E8B4B8"
+    ],
+    "images": [
+      "/storage/products/gomila/ariana-blush-pink-faux-leather-hand-bag-1.jpg",
+      "/storage/products/gomila/ariana-blush-pink-faux-leather-hand-bag-2.jpg",
+      "/storage/products/gomila/ariana-blush-pink-faux-leather-hand-bag-3.jpg",
+      "/storage/products/gomila/ariana-blush-pink-faux-leather-hand-bag-4.jpg"
+    ],
+    "is_new": true,
+    "is_featured": false
+  },
+  {
+    "name": "Alora - Oxblood Crocodile Print Faux Leather Hand Bag",
+    "slug": "alora-oxblood-crocodile-print-faux-leather-hand-bag",
+    "description": "A glossy crocodile embossed handbag featuring structured handles, polished metal fittings, refined branding, spacious zippered interior and elegant compartments designed for stylish everyday organization.",
+    "price": 30000.0,
+    "category": "Shoulder Bags",
+    "color": "Oxblood",
+    "color_variants": [
+      "#4A0E17"
+    ],
+    "images": [
+      "/storage/products/gomila/alora-oxblood-crocodile-print-faux-leather-hand-bag-1.jpg",
+      "/storage/products/gomila/alora-oxblood-crocodile-print-faux-leather-hand-bag-2.jpg",
+      "/storage/products/gomila/alora-oxblood-crocodile-print-faux-leather-hand-bag-3.jpg",
+      "/storage/products/gomila/alora-oxblood-crocodile-print-faux-leather-hand-bag-4.jpg"
+    ],
+    "is_new": true,
+    "is_featured": false
+  },
+  {
+    "name": "Giana - Black Suede Leather Hand Bag",
+    "slug": "giana-black-suede-leather-hand-bag",
+    "description": "A spacious black tote bag crafted with suede, long shoulder handles, secure zip closure, detachable pouch, front pocket, soft lined interior, and multiple compartments for organised everyday storage.",
+    "price": 20000.0,
+    "category": "Shoulder Bags",
+    "color": "Black",
+    "color_variants": [
+      "#111111"
+    ],
+    "images": [
+      "/storage/products/gomila/giana-black-suede-leather-hand-bag-1.jpg",
+      "/storage/products/gomila/giana-black-suede-leather-hand-bag-2.jpg",
+      "/storage/products/gomila/giana-black-suede-leather-hand-bag-3.jpg",
+      "/storage/products/gomila/giana-black-suede-leather-hand-bag-4.jpg"
+    ],
+    "is_new": true,
+    "is_featured": false
+  },
+  {
+    "name": "Alice - Women's Light Pink Leather Handbag",
+    "slug": "alice-oxblood-suede-leather-leather-hand-bag-copy",
+    "description": "A refined shoulder bag featuring smooth, structured craftsmanship, neat edge stitching, elegant chain detailing, and an adjustable strap. Designed with a spacious interior, secure zip compartment, and practical organization for everyday essentials, it combines polished workmanship with a graceful and functional silhouette.",
+    "price": 16500.0,
+    "category": "Shoulder Bags",
+    "color": "Light Pink",
+    "color_variants": [
+      "#F2C6CC"
+    ],
+    "images": [
+      "/storage/products/gomila/alice-oxblood-suede-leather-leather-hand-bag-copy-1.jpg",
+      "/storage/products/gomila/alice-oxblood-suede-leather-leather-hand-bag-copy-2.jpg",
+      "/storage/products/gomila/alice-oxblood-suede-leather-leather-hand-bag-copy-3.jpg",
+      "/storage/products/gomila/alice-oxblood-suede-leather-leather-hand-bag-copy-4.jpg"
+    ],
+    "is_new": true,
+    "is_featured": false
+  },
+  {
+    "name": "Demi - Black Milled Faux Leather Hand Bag",
+    "slug": "tbr-black-milled-leather-hand-bag",
+    "description": "A spacious black tote bag crafted with textured material, long shoulder handles, secure zip closure, detachable pouch, front pocket, soft lined interior and multiple compartments for organised everyday storage.",
+    "price": 24500.0,
+    "category": "Shoulder Bags",
+    "color": "Black",
+    "color_variants": [
+      "#111111"
+    ],
+    "images": [
+      "/storage/products/gomila/tbr-black-milled-leather-hand-bag-1.jpg",
+      "/storage/products/gomila/tbr-black-milled-leather-hand-bag-2.jpg",
+      "/storage/products/gomila/tbr-black-milled-leather-hand-bag-3.png"
+    ],
+    "is_new": true,
+    "is_featured": false
+  },
+  {
+    "name": "Amelia - Oxblood Suede Leather & Leather Hand Bag",
+    "slug": "amelia-oxblood-suede-leather-hand-bag",
+    "description": "A refined structured bag crafted in rich maroon suede leather and calf leather, featuring precise panel stitching, slim double handles, a secure zip closure, spacious interior compartments, and a practical rear pocket for elegant everyday organization.",
+    "price": 24500.0,
+    "category": "Shoulder Bags",
+    "color": "Oxblood",
+    "color_variants": [
+      "#4A0E17"
+    ],
+    "images": [
+      "/storage/products/gomila/amelia-oxblood-suede-leather-hand-bag-1.jpg",
+      "/storage/products/gomila/amelia-oxblood-suede-leather-hand-bag-2.jpg",
+      "/storage/products/gomila/amelia-oxblood-suede-leather-hand-bag-3.jpg",
+      "/storage/products/gomila/amelia-oxblood-suede-leather-hand-bag-4.jpg"
+    ],
+    "is_new": true,
+    "is_featured": false
+  },
+  {
+    "name": "Victoria - Snake Brown Print Micro Bag",
+    "slug": "victoria-white-snake-print-micro-bag",
+    "description": "A snake print handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions.",
+    "price": 18500.0,
+    "category": "Mini Bags",
+    "color": "Snake Brown",
+    "color_variants": [
+      "#7A5A3A"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-white-snake-print-micro-bag-1.jpg",
+      "/storage/products/gomila/victoria-white-snake-print-micro-bag-2.jpg",
+      "/storage/products/gomila/victoria-white-snake-print-micro-bag-3.jpg",
+      "/storage/products/gomila/victoria-white-snake-print-micro-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Victoria - White Hand Micro Bag",
+    "slug": "victoria-white-hand-bag",
+    "description": "A white glossy handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions.",
+    "price": 12500.0,
+    "category": "Mini Bags",
+    "color": "White",
+    "color_variants": [
+      "#F7F5F0"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-white-hand-bag-1.jpg",
+      "/storage/products/gomila/victoria-white-hand-bag-2.jpg",
+      "/storage/products/gomila/victoria-white-hand-bag-3.jpg",
+      "/storage/products/gomila/victoria-white-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Victoria - Pearl White Micro Hand Bag",
+    "slug": "victoria-pearl-white-hand-bag",
+    "description": "A pearl white glossy handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions.",
+    "price": 12500.0,
+    "category": "Mini Bags",
+    "color": "Pearl White",
+    "color_variants": [
+      "#EFE9DD"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-pearl-white-hand-bag-1.jpg",
+      "/storage/products/gomila/victoria-pearl-white-hand-bag-2.jpg",
+      "/storage/products/gomila/victoria-pearl-white-hand-bag-3.jpg",
+      "/storage/products/gomila/victoria-pearl-white-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Victoria - Cognac Micro Hand Bag",
+    "slug": "victoria-cognac-hand-bag",
+    "description": "A cognac brown glossy handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions.",
+    "price": 12500.0,
+    "category": "Mini Bags",
+    "color": "Cognac",
+    "color_variants": [
+      "#9A4E22"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-cognac-hand-bag-1.jpg",
+      "/storage/products/gomila/victoria-cognac-hand-bag-2.jpg",
+      "/storage/products/gomila/victoria-cognac-hand-bag-3.jpg",
+      "/storage/products/gomila/victoria-cognac-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": true
+  },
+  {
+    "name": "Victoria - Chocolate Brown Micro Hand Bag",
+    "slug": "victoria-chocolate-brown-hand-bag",
+    "description": "A chocolate brown glossy handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions.",
+    "price": 12500.0,
+    "category": "Mini Bags",
+    "color": "Chocolate Brown",
+    "color_variants": [
+      "#4B2E1E"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-chocolate-brown-hand-bag-1.jpg",
+      "/storage/products/gomila/victoria-chocolate-brown-hand-bag-2.jpg",
+      "/storage/products/gomila/victoria-chocolate-brown-hand-bag-3.jpg",
+      "/storage/products/gomila/victoria-chocolate-brown-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Victoria - Camel Brown Micro Hand Bag",
+    "slug": "victoria-camel-brown-hand-bag",
+    "description": "A camel brown glossy handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions.",
+    "price": 12500.0,
+    "category": "Mini Bags",
+    "color": "Camel Brown",
+    "color_variants": [
+      "#B8864B"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-camel-brown-hand-bag-1.jpg",
+      "/storage/products/gomila/victoria-camel-brown-hand-bag-2.jpg",
+      "/storage/products/gomila/victoria-camel-brown-hand-bag-3.jpg",
+      "/storage/products/gomila/victoria-camel-brown-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Victoria - Burgundy Micro Hand Bag",
+    "slug": "victoria-burgundy-hand-bag",
+    "description": "A burgundy glossy handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions",
+    "price": 12500.0,
+    "category": "Mini Bags",
+    "color": "Burgundy",
+    "color_variants": [
+      "#6D1A2B"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-burgundy-hand-bag-1.jpg",
+      "/storage/products/gomila/victoria-burgundy-hand-bag-2.jpg",
+      "/storage/products/gomila/victoria-burgundy-hand-bag-3.jpg",
+      "/storage/products/gomila/victoria-burgundy-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Victoria - Bronze Micro Hand Bag",
+    "slug": "victoria-bronze-hand-bag",
+    "description": "A bronze glossy handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions.",
+    "price": 12500.0,
+    "category": "Mini Bags",
+    "color": "Bronze",
+    "color_variants": [
+      "#8C6A3F"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-bronze-hand-bag-1.jpg",
+      "/storage/products/gomila/victoria-bronze-hand-bag-2.jpg",
+      "/storage/products/gomila/victoria-bronze-hand-bag-3.jpg",
+      "/storage/products/gomila/victoria-bronze-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Victoria - Blush Pink Micro Hand Bag",
+    "slug": "victoria-blush-pink-hand-bag",
+    "description": "A blush pink glossy handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions.",
+    "price": 12500.0,
+    "category": "Mini Bags",
+    "color": "Blush Pink",
+    "color_variants": [
+      "#E8B4B8"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-blush-pink-hand-bag-1.jpg",
+      "/storage/products/gomila/victoria-blush-pink-hand-bag-2.jpg",
+      "/storage/products/gomila/victoria-blush-pink-hand-bag-3.jpg",
+      "/storage/products/gomila/victoria-blush-pink-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Victoria - Black Micro Hand Bag",
+    "slug": "victoria-hand-bag",
+    "description": "A black glossy handbag featuring a structured rectangular shape, curved top handle, flap closure, fine edge stitching, and a sleek design gives a polished finish for evening wear, daily styling, and special occasions.",
+    "price": 12500.0,
+    "category": "Mini Bags",
+    "color": "Black",
+    "color_variants": [
+      "#111111"
+    ],
+    "images": [
+      "/storage/products/gomila/victoria-hand-bag-1.jpg",
+      "/storage/products/gomila/victoria-hand-bag-2.jpg",
+      "/storage/products/gomila/victoria-hand-bag-3.jpg",
+      "/storage/products/gomila/victoria-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": true
+  },
+  {
+    "name": "Nevada - Camel Kid Suede Handwoven Women’s Handbag",
+    "slug": "nevada-chocolate-brown-hand-bag-copy",
+    "description": "A camel kid suede handwoven leather tote bag featuring a spacious interior, durable shoulder straps and refined handcrafted detailing. Designed for everyday elegance, it includes practical compartments and a matching detachable pouch, offering generous space for cosmetics, wallet, sunglasses and daily essentials.",
+    "price": 25500.0,
+    "category": "Tote Bags",
+    "color": "Camel",
+    "color_variants": [
+      "#C19A6B"
+    ],
+    "images": [
+      "/storage/products/gomila/nevada-chocolate-brown-hand-bag-copy-1.jpg",
+      "/storage/products/gomila/nevada-chocolate-brown-hand-bag-copy-2.jpg",
+      "/storage/products/gomila/nevada-chocolate-brown-hand-bag-copy-3.jpg"
+    ],
+    "is_new": false,
+    "is_featured": true
+  },
+  {
+    "name": "Nevada - Chocolate Brown Kid Suede Handwoven Women’s Handbag",
+    "slug": "quinn-hand-bag-copy",
+    "description": "A chocolate brown woven leather tote bag featuring a spacious interior, durable shoulder straps and refined handcrafted detailing. Designed for everyday elegance, it includes practical compartments and a matching detachable pouch, offering generous space for cosmetics, wallet, sunglasses and daily essentials.",
+    "price": 25500.0,
+    "category": "Tote Bags",
+    "color": "Chocolate Brown",
+    "color_variants": [
+      "#4B2E1E"
+    ],
+    "images": [
+      "/storage/products/gomila/quinn-hand-bag-copy-1.jpg",
+      "/storage/products/gomila/quinn-hand-bag-copy-2.jpg",
+      "/storage/products/gomila/quinn-hand-bag-copy-3.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Hazel - Boucle Fabric & Leather Hand Bag",
+    "slug": "hazel-red-boucle-fabric-hand-bag",
+    "description": "Article: Reese Material: Boucle Fabric & Leather Lining: Denim Colour: Red & Black Inside: Partition with golden zip Handle: With Leather Shoulder Strap: Dog lock & strap buckle",
+    "price": 27000.0,
+    "category": "Shoulder Bags",
+    "color": "Boucle",
+    "color_variants": [
+      "#D9CFC1"
+    ],
+    "images": [
+      "/storage/products/gomila/hazel-red-boucle-fabric-hand-bag-1.jpg",
+      "/storage/products/gomila/hazel-red-boucle-fabric-hand-bag-2.jpg",
+      "/storage/products/gomila/hazel-red-boucle-fabric-hand-bag-3.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Lushia - black Pebble Grain Leather Hand Bag",
+    "slug": "lushia-skin-pebble-grain-leather-hand-bag-copy",
+    "description": "Lushia - Timeless design, modern utility The Lushia black pebble grain leather hand bag combines a soft structured silhouette with practical everyday carry. Designed with dual straps and finished with subtle gold-tone hardware, it transitions easily from daily errands to office wear and evening outings. Materials: Upper: Pebble Grain Leather Hardware: Golden Metal Built for everyday use with a relaxed shape that sits comfortably on the shoulder while keeping essentials close at hand.",
+    "price": 22500.0,
+    "category": "Shoulder Bags",
+    "color": "Black",
+    "color_variants": [
+      "#111111"
+    ],
+    "images": [
+      "/storage/products/gomila/lushia-skin-pebble-grain-leather-hand-bag-copy-1.png",
+      "/storage/products/gomila/lushia-skin-pebble-grain-leather-hand-bag-copy-2.png",
+      "/storage/products/gomila/lushia-skin-pebble-grain-leather-hand-bag-copy-3.png"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Niva - Black Crocodile Leather Hand Bag",
+    "slug": "niva-black-calf-leather-hand-bag",
+    "description": "Material: Black Crocodile Leather Lining: Cotton Twill Fabric Colour: Black Inside: Cotton Twill Fabric Handle: Black Leather Shoulder Strap: Leather strap with dog lock and H buckle Design: Black crocodile-textured handbag with rounded top handles, zip-top closure, leather strap detailing, and metal stud accents.",
+    "price": 25500.0,
+    "category": "Shoulder Bags",
+    "color": "Black",
+    "color_variants": [
+      "#111111"
+    ],
+    "images": [
+      "/storage/products/gomila/niva-black-calf-leather-hand-bag-1.png",
+      "/storage/products/gomila/niva-black-calf-leather-hand-bag-2.png",
+      "/storage/products/gomila/niva-black-calf-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Velva - Cognac Kid Seude Hand Bag",
+    "slug": "velva-cognac-kids-seude-hand-bag",
+    "description": "A beautifully crafted cognac handbag featuring a soft suede textured finish, structured rectangular silhouette, smooth leather handles, precise edge stitching, spacious front flap pocket, elegant gold tone logo, and side metal ring detailing for a refined and sophisticated appearance.",
+    "price": 25000.0,
+    "category": "Shoulder Bags",
+    "color": "Cognac",
+    "color_variants": [
+      "#9A4E22"
+    ],
+    "images": [
+      "/storage/products/gomila/velva-cognac-kids-seude-hand-bag-1.jpg",
+      "/storage/products/gomila/velva-cognac-kids-seude-hand-bag-2.jpg",
+      "/storage/products/gomila/velva-cognac-kids-seude-hand-bag-3.jpg",
+      "/storage/products/gomila/velva-cognac-kids-seude-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": true
+  },
+  {
+    "name": "Lili - Snake Skin Gray Rexine Hand Bag",
+    "slug": "lili-dark-grey-calf-leather-hand-bag",
+    "description": "Material: Snake Skin Gray Rexine Lining: Black Cotton Twill Fabric Colour: Black Inside: Silver zip, accessories pocket & zip pocket Handle: Snake Skin Gray Rexine Shoulder Strap: Snake Skin Gray Rexine shoulder strap with dog lock & H buckle Design: Gray snake-skin textured shoulder bag with long slim strap, front logo detail, and compact curved body shape.",
+    "price": 18500.0,
+    "category": "Shoulder Bags",
+    "color": "Snake Skin Gray",
+    "color_variants": [
+      "#8D8A85"
+    ],
+    "images": [
+      "/storage/products/gomila/lili-dark-grey-calf-leather-hand-bag-1.png",
+      "/storage/products/gomila/lili-dark-grey-calf-leather-hand-bag-2.png",
+      "/storage/products/gomila/lili-dark-grey-calf-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Lacey - Dark Grey Calf Leather Hand Bag",
+    "slug": "lacey-dark-grey-calf-leather-hand-bag",
+    "description": "Lacey - Timeless design, modern utility The Lacey dark grey calf leather hand bag features a structured rectangular silhouette with an embossed textured finish for a refined everyday look. Its slim shape and chain-detailed handles add a polished touch suited to both casual and evening styling. Materials Upper: Calf Leather Buckle: Golden Metal Designed for comfortable shoulder carry, the Lacey combines clean structure with a compact, versatile profile.",
+    "price": 18500.0,
+    "category": "Shoulder Bags",
+    "color": "Dark Grey",
+    "color_variants": [
+      "#4A4A4A"
+    ],
+    "images": [
+      "/storage/products/gomila/lacey-dark-grey-calf-leather-hand-bag-1.png",
+      "/storage/products/gomila/lacey-dark-grey-calf-leather-hand-bag-2.png",
+      "/storage/products/gomila/lacey-dark-grey-calf-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Mirelle - Skin Pebble Grain Leather Hand Bag",
+    "slug": "mirelle-skin-pebble-grain-leather-hand-bag",
+    "description": "Mirelle - Timeless design, modern utility The Mirelle skin pebble grain leather hand bag features a soft structured silhouette with an intricate woven texture that adds depth to its clean, understated finish. Its light neutral tone and rounded top handles make it well suited to everyday styling, office wear, and refined casual looks. Materials Upper: Pebble Grain Leather Buckle: Golden Metal Designed with a spacious tote-style shape, the Mirelle offers practical daily carry while maintaining a polished and lightweight appearance.",
+    "price": 18500.0,
+    "category": "Shoulder Bags",
+    "color": "Skin",
+    "color_variants": [
+      "#D8B89A"
+    ],
+    "images": [
+      "/storage/products/gomila/mirelle-skin-pebble-grain-leather-hand-bag-1.png",
+      "/storage/products/gomila/mirelle-skin-pebble-grain-leather-hand-bag-2.png",
+      "/storage/products/gomila/mirelle-skin-pebble-grain-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": true
+  },
+  {
+    "name": "Orla - Red Calf Leather Hand Bag",
+    "slug": "orla-red-calf-leather-hand-bag",
+    "description": "Material: Red Snake Rexine Lining: Cotton Twill Fabric Colour: Red Inside: Zip pocket & mobile pocket Handle: Rexine Shoulder Strap: Red Snake Rexine Design: Red snake-textured tote-style handbag with long shoulder handles, structured side panels, and glossy textured finish.",
+    "price": 18500.0,
+    "category": "Shoulder Bags",
+    "color": "Red",
+    "color_variants": [
+      "#A3161D"
+    ],
+    "images": [
+      "/storage/products/gomila/orla-red-calf-leather-hand-bag-1.png",
+      "/storage/products/gomila/orla-red-calf-leather-hand-bag-2.png",
+      "/storage/products/gomila/orla-red-calf-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": true
+  },
+  {
+    "name": "Elixe - Black Calf Leather Hand Bag",
+    "slug": "elixe-black-calf-leather-leather-hand-bag",
+    "description": "Elixe - Timeless design, modern utility The Elixe black calf leather hand bag features a woven textured finish with a compact vertical silhouette for a clean and modern everyday look. Its monochrome design and slim shoulder strap give the bag a refined character suited to casual wear, evening styling, and daily essentials. Materials: Upper: Calf Leather Designed with a lightweight structure and soft rectangular profile, the Elixe offers comfortable carry while maintaining a sleek and understated finish.",
+    "price": 21500.0,
+    "category": "Shoulder Bags",
+    "color": "Black",
+    "color_variants": [
+      "#111111"
+    ],
+    "images": [
+      "/storage/products/gomila/elixe-black-calf-leather-leather-hand-bag-1.png",
+      "/storage/products/gomila/elixe-black-calf-leather-leather-hand-bag-2.png",
+      "/storage/products/gomila/elixe-black-calf-leather-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Alora - Black Crocodile Print Faux Leather Hand Bag",
+    "slug": "stylza-black-calf-leather-leather-hand-bag",
+    "description": "A glossy crocodile embossed handbag featuring structured handles, polished metal fittings, refined branding, spacious zippered interior and elegant compartments designed for stylish everyday organization.",
+    "price": 30000.0,
+    "category": "Shoulder Bags",
+    "color": "Black",
+    "color_variants": [
+      "#111111"
+    ],
+    "images": [
+      "/storage/products/gomila/stylza-black-calf-leather-leather-hand-bag-1.jpg",
+      "/storage/products/gomila/stylza-black-calf-leather-leather-hand-bag-2.jpg",
+      "/storage/products/gomila/stylza-black-calf-leather-leather-hand-bag-3.jpg",
+      "/storage/products/gomila/stylza-black-calf-leather-leather-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Vexa - Black Calf Leather Hand Bag",
+    "slug": "vexa-black-calf-leather-leather-hand-bag",
+    "description": "Vexa - Timeless design, modern utility The Vexa black hand bag features a quilted textured finish with a structured silhouette for a clean and elevated everyday look. Its silver-tone chain straps and compact profile add a polished touch suited to casual outings, evening wear, and modern styling. Materials: Upper: Vegan Lining Buckle: Silver Metal Designed with a lightweight structured body, the Vexa offers comfortable shoulder carry while maintaining a sleek and refined appearance.",
+    "price": 18500.0,
+    "category": "Shoulder Bags",
+    "color": "Black",
+    "color_variants": [
+      "#111111"
+    ],
+    "images": [
+      "/storage/products/gomila/vexa-black-calf-leather-leather-hand-bag-1.png",
+      "/storage/products/gomila/vexa-black-calf-leather-leather-hand-bag-2.png",
+      "/storage/products/gomila/vexa-black-calf-leather-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Lilura - Red Burnish Rexine Hand Bag",
+    "slug": "lilura-burnished-red-calf-leather-leather-hand-bag",
+    "description": "Material: Red Burnish Rexine Lining: Cotton Twill Fabric Colour: Red Inside: Zip pocket & mobile pocket Handle: Rexine Shoulder Strap: Rexine Design: Red shoulder-style handbag with a long adjustable strap, soft structured body, front logo detail, and clean stitched panel design.",
+    "price": 18000.0,
+    "category": "Shoulder Bags",
+    "color": "Red",
+    "color_variants": [
+      "#A3161D"
+    ],
+    "images": [
+      "/storage/products/gomila/lilura-burnished-red-calf-leather-leather-hand-bag-1.png",
+      "/storage/products/gomila/lilura-burnished-red-calf-leather-leather-hand-bag-2.png",
+      "/storage/products/gomila/lilura-burnished-red-calf-leather-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Lushia - Skin Pebble Grain Leather Hand Bag",
+    "slug": "lushia-skin-pebble-grain-leather-hand-bag",
+    "description": "Lushia - Timeless design, modern utility. The Lushia skin pebble grain leather hand bag features a soft structured silhouette with a smooth curved shape designed for effortless everyday styling. Its light neutral tone and relaxed profile create a clean, understated look suited to office wear, casual outings, and daily use. Materials: Upper: Pebble Grain Leather Buckle: Golden Metal Designed with dual shoulder straps and a spacious carry profile, the Lushia offers everyday comfort while maintaining a refined and modern appearance.",
+    "price": 22500.0,
+    "category": "Shoulder Bags",
+    "color": "Skin",
+    "color_variants": [
+      "#D8B89A"
+    ],
+    "images": [
+      "/storage/products/gomila/lushia-skin-pebble-grain-leather-hand-bag-1.png",
+      "/storage/products/gomila/lushia-skin-pebble-grain-leather-hand-bag-2.png",
+      "/storage/products/gomila/lushia-skin-pebble-grain-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Vyana - Skin Pebble Grain Rexine Hand Bag",
+    "slug": "vyana-skin-pebble-grain-leather-hand-bag",
+    "description": "Material: Pebble Grain Rexine Lining: Cotton Twill Fabric Colour: White Inside: Zip pocket & mobile pocket Handle: Pebble Grain Rexine Shoulder Strap: Pebble Grain Rexine with dog lock and hook/holder Design: White structured handbag with double handles, zip-top closure, side attachments for a shoulder strap, and a front hanging floral/keychain detail.",
+    "price": 18500.0,
+    "category": "Shoulder Bags",
+    "color": "Skin",
+    "color_variants": [
+      "#D8B89A"
+    ],
+    "images": [
+      "/storage/products/gomila/vyana-skin-pebble-grain-leather-hand-bag-1.png",
+      "/storage/products/gomila/vyana-skin-pebble-grain-leather-hand-bag-2.png",
+      "/storage/products/gomila/vyana-skin-pebble-grain-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": false
+  },
+  {
+    "name": "Avira - Dark Brown Pebble Grain Leather Hand Bag",
+    "slug": "avira-dark-brown-pebble-grain-leather-hand-bag",
+    "description": "Avira - Timeless design, modern utility. The Avira dark brown pebble grain leather hand bag features a soft structured silhouette with a rich burnished finish that adds warmth and depth to its classic design. Its elongated shoulder handles and curved shape create a refined everyday look suited to office wear, casual outings, and elevated daily styling. Materials: Upper: Pebble Grain Leather Buckle: Golden Metal Designed with a spacious shoulder profile, the Avira offers comfortable everyday carry while maintaining a polished and sophisticated appearance.",
+    "price": 18500.0,
+    "category": "Shoulder Bags",
+    "color": "Dark Brown",
+    "color_variants": [
+      "#4B2E1E"
+    ],
+    "images": [
+      "/storage/products/gomila/avira-dark-brown-pebble-grain-leather-hand-bag-1.png",
+      "/storage/products/gomila/avira-dark-brown-pebble-grain-leather-hand-bag-2.png",
+      "/storage/products/gomila/avira-dark-brown-pebble-grain-leather-hand-bag-3.png"
+    ],
+    "is_new": false,
+    "is_featured": true
+  },
+  {
+    "name": "Luvra - Women's Pink Faux Crocodile Leather Bag",
+    "slug": "luvra-pink-calf-leather-hand-bag",
+    "description": "A handcrafted pink bag featuring an embossed crocodile texture, elegant structured silhouette, spacious interior, and matching double shoulder handles. Finished with a gold tone logo, secure inner compartments, and refined stitching, offering a sophisticated blend of practicality and everyday elegance.",
+    "price": 18500.0,
+    "category": "Shoulder Bags",
+    "color": "Pink",
+    "color_variants": [
+      "#E59AAE"
+    ],
+    "images": [
+      "/storage/products/gomila/luvra-pink-calf-leather-hand-bag-1.jpg",
+      "/storage/products/gomila/luvra-pink-calf-leather-hand-bag-2.jpg",
+      "/storage/products/gomila/luvra-pink-calf-leather-hand-bag-3.jpg",
+      "/storage/products/gomila/luvra-pink-calf-leather-hand-bag-4.jpg"
+    ],
+    "is_new": false,
+    "is_featured": true
+  }
+]

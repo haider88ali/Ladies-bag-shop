@@ -1,0 +1,42 @@
+import AdminLayout from '@/Layouts/AdminLayout';
+import { Head, useForm } from '@inertiajs/react';
+import ProductForm from './ProductForm';
+
+export default function Create({ categories }) {
+    const { data, setData, post, processing, errors } = useForm({
+        name: '',
+        description: '',
+        price: '',
+        original_price: '',
+        category_id: '',
+        color: '',
+        color_variants: [],
+        images: [],
+        stock: 10,
+        is_featured: false,
+        is_new: false,
+        on_sale: false,
+        rating: 5,
+        reviews_count: 0,
+    });
+
+    function submit(e) {
+        e.preventDefault();
+        post(route('admin.products.store'));
+    }
+
+    return (
+        <AdminLayout header="Add Product">
+            <Head title="Admin - Add Product" />
+            <ProductForm
+                data={data}
+                setData={setData}
+                errors={errors}
+                processing={processing}
+                onSubmit={submit}
+                submitLabel="Create Product"
+                categories={categories}
+            />
+        </AdminLayout>
+    );
+}

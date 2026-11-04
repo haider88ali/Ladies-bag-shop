@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@theme {
+    --color-primary: #171717;
+    --color-primary-light: #6b6b6b;
+    --color-primary-dark: #000000;
+    --color-accent: #7A1E3D;
+    --color-accent-light: #F7EBEF;
+    --color-cream: #FAFAFA;
+    --color-blush: #F2F2F2;
+    --color-rose: #EDEDED;
+    --color-gold: #171717;
+    --font-display: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --animate-slide-in: slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slide-in {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
