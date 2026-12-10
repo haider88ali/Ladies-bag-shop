@@ -1,7 +1,9 @@
 import MainLayout from '../Layouts/MainLayout';
+import Seo from '../Components/Seo';
 import ProductCard from '../Components/ProductCard';
 import { useState } from 'react';
 import { usePage } from '@inertiajs/react';
+import { useMoney } from '../utils/money';
 import { SlidersHorizontal, X, ChevronDown } from 'lucide-react';
 
 const PAGE_SIZE = 12;
@@ -14,7 +16,7 @@ function initialCategory(categoryList) {
 
 export default function Shop({ products = [], categories = [] }) {
     const { settings = {} } = usePage().props;
-    const currency = settings.currency_symbol || '$';
+    const money = useMoney();
     const maxPrice = Math.ceil(Math.max(0, ...products.map((p) => Number(p.price))));
     const categoryList = ['All', ...categories];
     const [selectedCategory, setSelectedCategory] = useState(() => initialCategory(categoryList));
@@ -43,6 +45,11 @@ export default function Shop({ products = [], categories = [] }) {
 
     return (
         <MainLayout>
+            <Seo
+                title="Shop All Bags - Totes, Crossbody & Shoulder Bags"
+                description="Browse the full ZENUXRY collection — tote bags, crossbody bags, shoulder bags, mini bags and saddle bags. Cash on Delivery across Pakistan."
+                keywords={categories.join(', ')}
+            />
             <div className="bg-white border-b border-gray-200">
                 <div className="max-w-[1800px] mx-auto px-5 sm:px-6 lg:px-8 py-10">
                     <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">Home / Shop</p>
@@ -131,7 +138,7 @@ export default function Shop({ products = [], categories = [] }) {
                             <div>
                                 <h4 className="font-semibold text-sm uppercase tracking-wider mb-3">Price Range</h4>
                                 <input type="range" min="0" max={maxPrice} value={priceRange[1]} onChange={(e) => setPriceRange([0, parseInt(e.target.value)])} className="w-full accent-primary" />
-                                <p className="text-xs text-gray-500 mt-1">Up to {currency}{priceRange[1]}</p>
+                                <p className="text-xs text-gray-500 mt-1">Up to {money(priceRange[1])}</p>
                             </div>
                             <button
                                 onClick={() => setFilterOpen(false)}

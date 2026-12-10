@@ -3,12 +3,14 @@ import AdminButton from '@/Components/AdminButton';
 import AdminLabel from '@/Components/Admin/AdminLabel';
 import AdminSelect from '@/Components/Admin/AdminSelect';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { useMoney } from '../../../utils/money';
 import { FileText } from 'lucide-react';
 
 const statuses = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
 const paymentStatuses = ['pending', 'paid', 'failed', 'refunded'];
 
 export default function Show({ order }) {
+    const money = useMoney();
     const { data, setData, patch, processing } = useForm({
         status: order.status,
         payment_status: order.payment_status,
@@ -57,14 +59,14 @@ export default function Show({ order }) {
                                             x{item.quantity}
                                         </td>
                                         <td className="px-6 py-3 text-right font-medium text-gray-700">
-                                            ${Number(item.price * item.quantity).toFixed(2)}
+                                            {money(item.price * item.quantity)}
                                         </td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                         <div className="flex justify-end border-t border-gray-100 px-6 py-4 text-base font-semibold text-gray-800">
-                            Total: ${Number(order.total).toFixed(2)}
+                            Total: {money(order.total)}
                         </div>
                     </div>
 
@@ -78,7 +80,7 @@ export default function Show({ order }) {
                                     Customer:{' '}
                                 </dt>
                                 <dd className="inline">
-                                    {order.user?.name} ({order.user?.email})
+                                    {order.user?.name || 'Guest'} ({order.user?.email || order.email})
                                 </dd>
                             </div>
                             <div>

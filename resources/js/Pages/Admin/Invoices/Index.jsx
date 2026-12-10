@@ -1,6 +1,7 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import AdminInput from '@/Components/Admin/AdminInput';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { useMoney } from '../../../utils/money';
 import { Eye, Download, Search, FileText } from 'lucide-react';
 
 const paymentColors = {
@@ -11,6 +12,7 @@ const paymentColors = {
 };
 
 export default function Index({ orders, filters }) {
+    const money = useMoney();
     const { data, setData, get } = useForm({ search: filters.search || '' });
 
     function handleSearch(e) {
@@ -69,13 +71,13 @@ export default function Index({ orders, filters }) {
                                         </div>
                                     </td>
                                     <td className="px-6 py-4 text-gray-600">
-                                        {order.user?.name}
+                                        {order.user?.name || `${order.email || 'Guest'} (guest)`}
                                     </td>
                                     <td className="px-6 py-4 text-gray-500">
                                         {new Date(order.created_at).toLocaleDateString()}
                                     </td>
                                     <td className="px-6 py-4 font-medium text-gray-700">
-                                        ${Number(order.total).toFixed(2)}
+                                        {money(order.total)}
                                     </td>
                                     <td className="px-6 py-4">
                                         <span

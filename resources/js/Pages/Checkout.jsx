@@ -1,19 +1,27 @@
 import MainLayout from '../Layouts/MainLayout';
-import { Link, useForm } from '@inertiajs/react';
+import Seo from '../Components/Seo';
+import { Link, useForm, usePage } from '@inertiajs/react';
+import { useMoney } from '../utils/money';
 import { useState } from 'react';
 import { Lock, CreditCard, Banknote, ChevronRight } from 'lucide-react';
 
-export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) {
-    const [paymentMethod, setPaymentMethod] = useState('stripe');
+const STRIPE_ENABLED = false;
+const PAYPAL_ENABLED = false;
 
-    const stripeForm = useForm({ shipping_address: '', city: '', phone: '' });
-    const paypalForm = useForm({ shipping_address: '', city: '', phone: '' });
-    const codForm = useForm({ shipping_address: '', city: '', phone: '', payment_method: 'cod' });
+export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) {
+    const money = useMoney();
+    const [paymentMethod, setPaymentMethod] = useState('cod');
+
+    const stripeForm = useForm({ shipping_address: '', city: '', phone: '', email: '' });
+    const paypalForm = useForm({ shipping_address: '', city: '', phone: '', email: '' });
+    const codForm = useForm({ shipping_address: '', city: '', phone: '', email: '', payment_method: 'cod' });
 
     const activeForm = paymentMethod === 'stripe' ? stripeForm : paymentMethod === 'paypal' ? paypalForm : codForm;
 
     const subtotal = cartItems.reduce((s, i) => s + i.product.price * i.quantity, 0);
-    const shipping = subtotal >= 150 ? 0 : 15;
+    const { settings = {}, auth } = usePage().props;
+    const isGuest = !auth?.user;
+    const shipping = subtotal >= Number(settings.free_shipping_threshold ?? 0) ? 0 : Number(settings.shipping_fee ?? 0);
     const total = subtotal + shipping;
 
     const primaryImage = (product) => {
@@ -29,6 +37,7 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
     const submit = (e) => {
         e.preventDefault();
         if (!activeForm.data.shipping_address || !activeForm.data.phone || !activeForm.data.city) return;
+        if (isGuest && !activeForm.data.email) return;
 
         if (paymentMethod === 'stripe') {
             stripeForm.post(route('stripe.checkout'));
@@ -41,6 +50,7 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
 
     return (
         <MainLayout>
+            <Seo title="Checkout" noindex />
             <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div className="flex items-center gap-2 text-xs text-gray-400 uppercase tracking-wider mb-8">
                     <Link href="/" className="hover:text-primary transition-colors">Home</Link>
@@ -60,10 +70,37 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
 
                 <form onSubmit={submit} className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     <div className="lg:col-span-7 space-y-8">
+                        {/* Contact (guests only) */}
+                        {isGuest && (
+                            <div className="bg-white rounded-lg border border-gray-100 p-6 sm:p-8">
+                                <div className="flex items-center justify-between mb-6">
+                                    <h2 className="text-sm font-bold tracking-widest uppercase flex items-center gap-3">
+                                        <span className="w-7 h-7 bg-primary-dark text-white text-xs font-bold flex items-center justify-center rounded-full">1</span>
+                                        Contact
+                                    </h2>
+                                    <Link href={route('login')} className="text-xs font-semibold text-primary-dark hover:text-primary underline underline-offset-2">
+                                        Sign in
+                                    </Link>
+                                </div>
+                                <div>
+                                    <input
+                                        type="email"
+                                        value={activeForm.data.email}
+                                        onChange={(e) => syncField('email', e.target.value)}
+                                        required
+                                        className="w-full border border-gray-200 rounded-md focus:border-primary-dark focus:ring-1 focus:ring-primary-dark text-sm p-4 placeholder-gray-400"
+                                        placeholder="Email"
+                                    />
+                                    {activeForm.errors.email && <p className="text-red-500 text-xs mt-1">{activeForm.errors.email}</p>}
+                                    <p className="text-[11px] text-gray-400 mt-2">We'll send your order confirmation here.</p>
+                                </div>
+                            </div>
+                        )}
+
                         {/* Shipping */}
                         <div className="bg-white rounded-lg border border-gray-100 p-6 sm:p-8">
                             <h2 className="text-sm font-bold tracking-widest uppercase mb-6 flex items-center gap-3">
-                                <span className="w-7 h-7 bg-primary-dark text-white text-xs font-bold flex items-center justify-center rounded-full">1</span>
+                                <span className="w-7 h-7 bg-primary-dark text-white text-xs font-bold flex items-center justify-center rounded-full">{isGuest ? 2 : 1}</span>
                                 Shipping Information
                             </h2>
                             <div className="space-y-5">
@@ -98,11 +135,12 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
                         {/* Payment */}
                         <div className="bg-white rounded-lg border border-gray-100 p-6 sm:p-8">
                             <h2 className="text-sm font-bold tracking-widest uppercase mb-6 flex items-center gap-3">
-                                <span className="w-7 h-7 bg-primary-dark text-white text-xs font-bold flex items-center justify-center rounded-full">2</span>
+                                <span className="w-7 h-7 bg-primary-dark text-white text-xs font-bold flex items-center justify-center rounded-full">{isGuest ? 3 : 2}</span>
                                 Payment Method
                             </h2>
                             <div className="space-y-3">
-                                {/* Stripe */}
+                                {/* Stripe (hidden: COD only for now) */}
+                                {STRIPE_ENABLED && (
                                 <label className={`flex items-center gap-4 p-4 border-2 rounded-md cursor-pointer transition-all ${paymentMethod === 'stripe' ? 'border-primary-dark bg-cream' : 'border-gray-100 hover:border-gray-300'}`}>
                                     <input type="radio" value="stripe" checked={paymentMethod === 'stripe'} onChange={() => setPaymentMethod('stripe')} className="text-primary-dark focus:ring-primary" />
                                     <div className="flex items-center gap-3 flex-1">
@@ -123,8 +161,10 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
                                         </div>
                                     </div>
                                 </label>
+                                )}
 
-                                {/* PayPal */}
+                                {/* PayPal (hidden: it does not support PKR) */}
+                                {PAYPAL_ENABLED && (
                                 <label className={`flex items-center gap-4 p-4 border-2 rounded-md cursor-pointer transition-all ${paymentMethod === 'paypal' ? 'border-primary-dark bg-cream' : 'border-gray-100 hover:border-gray-300'}`}>
                                     <input type="radio" value="paypal" checked={paymentMethod === 'paypal'} onChange={() => setPaymentMethod('paypal')} className="text-primary-dark focus:ring-primary" />
                                     <div className="flex items-center gap-3 flex-1">
@@ -137,6 +177,7 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
                                         </div>
                                     </div>
                                 </label>
+                                )}
 
                                 {/* COD */}
                                 <label className={`flex items-center gap-4 p-4 border-2 rounded-md cursor-pointer transition-all ${paymentMethod === 'cod' ? 'border-primary-dark bg-cream' : 'border-gray-100 hover:border-gray-300'}`}>
@@ -168,7 +209,7 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
                     <div className="lg:col-span-5">
                         <div className="bg-white rounded-lg border border-gray-100 p-6 sm:p-8 sticky top-28">
                             <h2 className="text-sm font-bold tracking-widest uppercase mb-6 flex items-center gap-3">
-                                <span className="w-7 h-7 bg-primary-dark text-white text-xs font-bold flex items-center justify-center rounded-full">3</span>
+                                <span className="w-7 h-7 bg-primary-dark text-white text-xs font-bold flex items-center justify-center rounded-full">{isGuest ? 4 : 3}</span>
                                 Order Summary
                             </h2>
 
@@ -179,21 +220,21 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
                                         <div className="flex-1 min-w-0 text-sm">
                                             <p className="font-medium truncate">{item.product.name}</p>
                                             <p className="text-[11px] text-gray-400">{item.selected_color || item.product.color} &middot; Qty: {item.quantity}</p>
-                                            <p className="font-semibold mt-0.5">${(item.product.price * item.quantity).toFixed(2)}</p>
+                                            <p className="font-semibold mt-0.5">{money(item.product.price * item.quantity)}</p>
                                         </div>
                                     </div>
                                 ))}
                             </div>
 
                             <div className="border-t border-gray-100 pt-4 space-y-2 text-sm">
-                                <div className="flex justify-between"><span className="text-gray-500">Subtotal</span><span>${subtotal.toFixed(2)}</span></div>
+                                <div className="flex justify-between"><span className="text-gray-500">Subtotal</span><span>{money(subtotal)}</span></div>
                                 <div className="flex justify-between">
                                     <span className="text-gray-500">Shipping</span>
-                                    <span className={shipping === 0 ? 'text-green-600 font-semibold' : ''}>{shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`}</span>
+                                    <span className={shipping === 0 ? 'text-green-600 font-semibold' : ''}>{shipping === 0 ? 'FREE' : money(shipping)}</span>
                                 </div>
                                 <div className="border-t border-gray-100 pt-3 flex justify-between font-bold text-lg">
                                     <span>Total</span>
-                                    <span className="text-primary-dark">${total.toFixed(2)}</span>
+                                    <span className="text-primary-dark">{money(total)}</span>
                                 </div>
                             </div>
 
@@ -207,9 +248,9 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
                                 }`}
                             >
                                 {activeForm.processing ? 'Processing...' :
-                                    paymentMethod === 'stripe' ? `Pay $${total.toFixed(2)} with Stripe` :
+                                    paymentMethod === 'stripe' ? `Pay ${money(total)} with Stripe` :
                                     paymentMethod === 'paypal' ? 'Pay with PayPal' :
-                                    `Place Order — $${total.toFixed(2)}`}
+                                    `Place Order — ${money(total)}`}
                             </button>
 
                             <Link href="/cart" className="block text-center text-sm text-gray-400 hover:text-primary mt-4 transition">

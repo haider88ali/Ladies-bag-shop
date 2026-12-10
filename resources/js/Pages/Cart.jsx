@@ -1,8 +1,11 @@
 import MainLayout from '../Layouts/MainLayout';
-import { Link, router } from '@inertiajs/react';
+import Seo from '../Components/Seo';
+import { Link, router, usePage } from '@inertiajs/react';
+import { useMoney } from '../utils/money';
 import { Minus, Plus, X, ShoppingBag, ArrowRight } from 'lucide-react';
 
 export default function Cart({ cartItems = [] }) {
+    const money = useMoney();
     const updateQty = (item, qty) => {
         router.patch(`/cart/${item.id}`, { quantity: qty }, { preserveScroll: true });
     };
@@ -12,7 +15,8 @@ export default function Cart({ cartItems = [] }) {
     };
 
     const subtotal = cartItems.reduce((s, i) => s + i.product.price * i.quantity, 0);
-    const shipping = subtotal >= 150 ? 0 : 15;
+    const { settings = {} } = usePage().props;
+    const shipping = subtotal >= Number(settings.free_shipping_threshold ?? 0) ? 0 : Number(settings.shipping_fee ?? 0);
     const total = subtotal + shipping;
 
     const primaryImage = (product) => {
@@ -21,6 +25,7 @@ export default function Cart({ cartItems = [] }) {
 
     return (
         <MainLayout>
+            <Seo title="Your Cart" noindex />
             <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <h1 className="font-display text-4xl font-black text-gray-900 uppercase tracking-tight mb-10">Shopping Cart</h1>
 
@@ -37,13 +42,13 @@ export default function Cart({ cartItems = [] }) {
                         <div className="lg:col-span-2 space-y-6">
                             {cartItems.map((item) => (
                                 <div key={item.id} className="flex gap-5 bg-white p-5 rounded-lg border border-gray-100">
-                                    <Link href={`/product/${item.product.id}`}>
+                                    <Link href={`/product/${item.product.slug}`}>
                                         <img src={primaryImage(item.product)} alt={item.product.name} className="w-24 h-28 sm:w-28 sm:h-32 rounded-md object-cover bg-blush" />
                                     </Link>
                                     <div className="flex-1 min-w-0">
                                         <div className="flex justify-between items-start">
                                             <div>
-                                                <Link href={`/product/${item.product.id}`}>
+                                                <Link href={`/product/${item.product.slug}`}>
                                                     <h3 className="font-display font-bold text-gray-900 hover:text-primary-dark transition-colors">{item.product.name}</h3>
                                                 </Link>
                                                 <p className="text-xs text-gray-500 mt-0.5">Color: {item.selected_color || item.product.color}</p>
@@ -59,7 +64,7 @@ export default function Cart({ cartItems = [] }) {
                                                 <span className="w-8 text-center text-sm font-semibold">{item.quantity}</span>
                                                 <button onClick={() => updateQty(item, Math.min(10, item.quantity + 1))} className="p-2"><Plus size={14} /></button>
                                             </div>
-                                            <p className="font-bold text-primary-dark text-lg">${(item.product.price * item.quantity).toFixed(2)}</p>
+                                            <p className="font-bold text-primary-dark text-lg">{money(item.product.price * item.quantity)}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -70,13 +75,13 @@ export default function Cart({ cartItems = [] }) {
                             <div className="bg-white rounded-lg border border-gray-100 p-8 sticky top-28">
                                 <h3 className="font-display text-xl font-black text-gray-900 uppercase tracking-tight mb-6">Order Summary</h3>
                                 <div className="space-y-3 text-sm">
-                                    <div className="flex justify-between"><span className="text-gray-500">Subtotal</span><span className="font-semibold">${subtotal.toFixed(2)}</span></div>
-                                    <div className="flex justify-between"><span className="text-gray-500">Shipping</span><span className="font-semibold">{shipping === 0 ? 'Free' : `$${shipping}`}</span></div>
+                                    <div className="flex justify-between"><span className="text-gray-500">Subtotal</span><span className="font-semibold">{money(subtotal)}</span></div>
+                                    <div className="flex justify-between"><span className="text-gray-500">Shipping</span><span className="font-semibold">{shipping === 0 ? 'Free' : money(shipping)}</span></div>
                                     {shipping === 0 && <p className="text-xs text-green-600">You qualify for free shipping!</p>}
                                 </div>
                                 <div className="border-t border-gray-100 my-6" />
                                 <div className="flex justify-between text-lg font-bold mb-6">
-                                    <span>Total</span><span className="text-primary-dark">${total.toFixed(2)}</span>
+                                    <span>Total</span><span className="text-primary-dark">{money(total)}</span>
                                 </div>
                                 <Link
                                     href="/checkout"

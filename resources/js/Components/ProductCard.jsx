@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, router, usePage } from '@inertiajs/react';
+import { useMoney } from '../utils/money';
 import { Heart, ShoppingBag, Check } from 'lucide-react';
 
 const MAX_SWATCHES = 5;
@@ -8,8 +9,8 @@ export default function ProductCard({ product }) {
     const [liked, setLiked] = useState(false);
     const [adding, setAdding] = useState(false);
     const [added, setAdded] = useState(false);
-    const { auth, settings = {} } = usePage().props;
-    const currency = settings.currency_symbol || '$';
+    const { settings = {} } = usePage().props;
+    const money = useMoney();
 
     const images = Array.isArray(product.images) && product.images.length > 0 ? product.images : [product.image];
     const hoverImage = images[1];
@@ -20,7 +21,7 @@ export default function ProductCard({ product }) {
     const isNew = product.is_new || product.isNew;
     const soldOut = product.stock === 0;
     const lowStock = typeof product.stock === 'number' && product.stock > 0 && product.stock <= 5;
-    const href = `/product/${product.id}`;
+    const href = `/product/${product.slug}`;
 
     const toggleLike = (e) => {
         e.preventDefault();
@@ -32,16 +33,13 @@ export default function ProductCard({ product }) {
         e.preventDefault();
         e.stopPropagation();
         if (soldOut || adding) return;
-        if (!auth?.user) {
-            router.visit(route('login'));
-            return;
-        }
         setAdding(true);
         router.post(route('cart.store'), { product_id: product.id, quantity: 1 }, {
             preserveScroll: true,
             onSuccess: () => {
                 setAdded(true);
                 setTimeout(() => setAdded(false), 1800);
+                window.dispatchEvent(new CustomEvent('cart:added'));
             },
             onFinish: () => setAdding(false),
         });
@@ -106,8 +104,8 @@ export default function ProductCard({ product }) {
                     <h3 className="text-sm font-medium text-[#1A1A1A] leading-snug line-clamp-2 hover:underline underline-offset-4">{product.name}</h3>
                 </Link>
                 <div className="flex items-baseline gap-2 mt-1.5">
-                    <span className={`text-sm font-semibold ${discount > 0 ? 'text-accent' : 'text-gray-900'}`}>{currency}{product.price}</span>
-                    {product.original_price && <span className="text-xs text-gray-400 line-through">{currency}{product.original_price}</span>}
+                    <span className={`text-sm font-semibold ${discount > 0 ? 'text-accent' : 'text-gray-900'}`}>{money(product.price)}</span>
+                    {product.original_price && <span className="text-xs text-gray-400 line-through">{money(product.original_price)}</span>}
                 </div>
                 {(colors.length > 0 || lowStock) && (
                     <div className="flex items-center justify-between gap-2 mt-2.5">
@@ -116,7 +114,7 @@ export default function ProductCard({ product }) {
                                 <span
                                     key={i}
                                     className="w-3.5 h-3.5 rounded-full shrink-0"
-                                    style={{ backgroundColor: color, boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.14)' }}
+                                    style={{ backgroundColor: color.hex ?? color, boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.14)' }}
                                 />
                             ))}
                             {extraColors > 0 && <span className="text-[11px] text-gray-400 ml-0.5">+{extraColors}</span>}

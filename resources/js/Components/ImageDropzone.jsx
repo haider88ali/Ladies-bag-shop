@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { UploadCloud, X } from 'lucide-react';
 
-export default function ImageDropzone({ images = [], onChange }) {
+export default function ImageDropzone({ images = [], onChange, uploadRoute = 'admin.products.upload-image' }) {
     const inputRef = useRef(null);
     const [dragging, setDragging] = useState(false);
     const [uploading, setUploading] = useState(false);
@@ -18,7 +18,7 @@ export default function ImageDropzone({ images = [], onChange }) {
                 formData.append('image', file);
 
                 const response = await window.axios.post(
-                    route('admin.products.upload-image'),
+                    route(uploadRoute),
                     formData,
                     { headers: { 'Content-Type': 'multipart/form-data' } },
                 );

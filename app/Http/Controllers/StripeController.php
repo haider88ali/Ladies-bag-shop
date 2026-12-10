@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\IdentifiesCart;
+use App\Mail\OrderPlaced;
 use App\Models\CartItem;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Stripe\Stripe;
@@ -14,15 +17,23 @@ use Stripe\Checkout\Session;
 
 class StripeController extends Controller
 {
+    use IdentifiesCart;
+
     public function checkout(Request $request)
     {
-        $request->validate([
+        $rules = [
             'shipping_address' => 'required|string|max:500',
             'city' => 'required|string|max:100',
             'phone' => 'required|string|max:20',
-        ]);
+        ];
 
-        $cartItems = CartItem::with('product')->where('user_id', auth()->id())->get();
+        if (! auth()->check()) {
+            $rules['email'] = 'required|email|max:255';
+        }
+
+        $request->validate($rules);
+
+        $cartItems = CartItem::with('product')->where($this->cartOwner($request))->get();
 
         if ($cartItems->isEmpty()) {
             return back()->withErrors(['cart' => 'Your cart is empty.']);
@@ -39,7 +50,7 @@ class StripeController extends Controller
         $lineItems = $cartItems->map(function ($item) {
             return [
                 'price_data' => [
-                    'currency' => 'usd',
+                    'currency' => 'pkr',
                     'product_data' => [
                         'name' => $item->product->name,
                         'description' => $item->product->category,
@@ -51,11 +62,13 @@ class StripeController extends Controller
         })->toArray();
 
         $total = $cartItems->sum(fn($item) => $item->product->price * $item->quantity);
-        $shipping = $total >= (float) Setting::get('free_shipping_threshold', 150) ? 0 : (float) Setting::get('shipping_fee', 15);
+        $shipping = $total >= (float) Setting::get('free_shipping_threshold', 10000) ? 0 : (float) Setting::get('shipping_fee', 250);
 
         $order = Order::create([
-            'order_number' => 'LUXE-' . strtoupper(Str::random(8)),
+            'order_number' => 'ZENUXRY-' . strtoupper(Str::random(8)),
             'user_id' => auth()->id(),
+            'email' => auth()->user()->email ?? $request->email,
+            'guest_token' => auth()->check() ? null : (string) Str::uuid(),
             'total' => $total + $shipping,
             'shipping_address' => $request->shipping_address,
             'city' => $request->city,
@@ -80,8 +93,8 @@ class StripeController extends Controller
             'payment_method_types' => ['card'],
             'line_items' => $lineItems,
             'mode' => 'payment',
-            'success_url' => route('payment.success') . '?session_id={CHECKOUT_SESSION_ID}&order_id=' . $order->id,
-            'cancel_url' => route('payment.cancel') . '?order_id=' . $order->id,
+            'success_url' => route('payment.success') . '?session_id={CHECKOUT_SESSION_ID}&order_id=' . $order->id . '&guest_token=' . $order->guest_token,
+            'cancel_url' => route('payment.cancel') . '?order_id=' . $order->id . '&guest_token=' . $order->guest_token,
             'metadata' => [
                 'order_id' => $order->id,
             ],
@@ -94,9 +107,7 @@ class StripeController extends Controller
     {
         $order = Order::findOrFail($request->order_id);
 
-        if ($order->user_id !== auth()->id()) {
-            abort(403);
-        }
+        $this->authorizeOrder($request, $order);
 
         if ($request->session_id && $order->payment_status === 'pending') {
             Stripe::setApiKey(config('services.stripe.secret'));
@@ -109,7 +120,10 @@ class StripeController extends Controller
                     'status' => 'processing',
                 ]);
 
-                CartItem::where('user_id', auth()->id())->delete();
+                CartItem::where($this->cartOwner($request))->delete();
+
+                $order->load('items.product');
+                rescue(fn () => Mail::to($order->user->email ?? $order->email)->send(new OrderPlaced($order)));
             }
         }
 
@@ -122,7 +136,11 @@ class StripeController extends Controller
     {
         $order = Order::find($request->order_id);
 
-        if ($order && $order->user_id === auth()->id() && $order->payment_status === 'pending') {
+        if ($order) {
+            $this->authorizeOrder($request, $order);
+        }
+
+        if ($order && $order->payment_status === 'pending') {
             foreach ($order->items as $item) {
                 $item->product->increment('stock', $item->quantity);
             }

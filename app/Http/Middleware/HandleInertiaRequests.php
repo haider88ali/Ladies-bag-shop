@@ -39,7 +39,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'cartCount' => fn () => $request->user()
                 ? CartItem::where('user_id', $request->user()->id)->sum('quantity')
-                : 0,
+                : CartItem::where('session_id', $request->attributes->get('cart_token'))->sum('quantity'),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),

@@ -1,10 +1,12 @@
 import MainLayout from '../../Layouts/MainLayout';
+import Seo from '../../Components/Seo';
 import { Link } from '@inertiajs/react';
 import { XCircle } from 'lucide-react';
 
 export default function PaymentCancel({ order }) {
     return (
         <MainLayout>
+            <Seo title="Payment Cancelled" noindex />
             <div className="max-w-2xl mx-auto px-4 py-16 md:py-24 text-center">
                 <div className="w-20 h-20 mx-auto mb-6 bg-red-100 rounded-full flex items-center justify-center">
                     <XCircle size={40} className="text-red-600" />

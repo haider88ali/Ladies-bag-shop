@@ -30,9 +30,14 @@ class ProductController extends Controller
             ->get()
             ->map(fn ($p) => array_merge($p->toArray(), ['discount' => $p->discount_percentage]));
 
+        $colorSiblings = $product->colorSiblings()
+            ->orderBy('name')
+            ->get(['id', 'slug', 'name', 'color', 'color_hex', 'images']);
+
         return Inertia::render('ProductDetail', [
             'product' => array_merge($product->toArray(), ['discount' => $product->discount_percentage]),
             'related' => $related,
+            'colorSiblings' => $colorSiblings,
         ]);
     }
 }

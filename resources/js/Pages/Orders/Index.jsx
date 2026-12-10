@@ -1,5 +1,7 @@
 import MainLayout from '../../Layouts/MainLayout';
+import Seo from '../../Components/Seo';
 import { Link } from '@inertiajs/react';
+import { useMoney } from '../../utils/money';
 import { Package, ArrowRight } from 'lucide-react';
 
 const statusColor = {
@@ -11,8 +13,10 @@ const statusColor = {
 };
 
 export default function OrdersIndex({ orders = [] }) {
+    const money = useMoney();
     return (
         <MainLayout>
+            <Seo title="My Orders" noindex />
             <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <h1 className="font-display text-4xl font-bold text-gray-900 mb-10">My Orders</h1>
 
@@ -38,7 +42,7 @@ export default function OrdersIndex({ orders = [] }) {
                                         <span className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${statusColor[order.status]}`}>
                                             {order.status}
                                         </span>
-                                        <span className="font-bold text-primary-dark text-lg">${Number(order.total).toFixed(2)}</span>
+                                        <span className="font-bold text-primary-dark text-lg">{money(order.total)}</span>
                                     </div>
                                 </div>
                                 <div className="flex gap-2 overflow-x-auto">

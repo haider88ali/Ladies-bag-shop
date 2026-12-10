@@ -2,7 +2,7 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, useForm } from '@inertiajs/react';
 import ProductForm from './ProductForm';
 
-export default function Edit({ product, categories }) {
+export default function Edit({ product, categories, colorGroups }) {
     const { data, setData, put, processing, errors } = useForm({
         name: product.name || '',
         description: product.description || '',
@@ -10,6 +10,8 @@ export default function Edit({ product, categories }) {
         original_price: product.original_price || '',
         category_id: product.category_id || '',
         color: product.color || '',
+        color_group: product.color_group || '',
+        color_hex: product.color_hex || '',
         color_variants: product.color_variants || [],
         images: product.images || [],
         stock: product.stock ?? 0,
@@ -36,6 +38,7 @@ export default function Edit({ product, categories }) {
                 onSubmit={submit}
                 submitLabel="Save Changes"
                 categories={categories}
+                colorGroups={colorGroups}
             />
         </AdminLayout>
     );

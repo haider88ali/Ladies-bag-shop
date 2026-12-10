@@ -44,8 +44,8 @@
         <tr>
             <td width="50%">
                 <div class="muted">Billed To</div>
-                <strong>{{ $order->user->name }}</strong><br>
-                {{ $order->user->email }}<br>
+                <strong>{{ $order->user->name ?? 'Guest' }}</strong><br>
+                {{ $order->user->email ?? $order->email }}<br>
                 {{ $order->shipping_address }}<br>
                 {{ $order->city }}<br>
                 {{ $order->phone }}
@@ -77,8 +77,8 @@
                     <td>{{ $item->product->name ?? 'Product' }}</td>
                     <td class="muted">{{ $item->selected_color ?: '—' }}</td>
                     <td class="text-right">{{ $item->quantity }}</td>
-                    <td class="text-right">{{ $store['currency_symbol'] }}{{ number_format($item->price, 2) }}</td>
-                    <td class="text-right">{{ $store['currency_symbol'] }}{{ number_format($item->price * $item->quantity, 2) }}</td>
+                    <td class="text-right">{{ $store['currency_symbol'] }} {{ number_format($item->price) }}</td>
+                    <td class="text-right">{{ $store['currency_symbol'] }} {{ number_format($item->price * $item->quantity) }}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -88,18 +88,18 @@
         <tr>
             <td>Subtotal</td>
             <td class="text-right">
-                {{ $store['currency_symbol'] }}{{ number_format($order->items->sum(fn($i) => $i->price * $i->quantity), 2) }}
+                {{ $store['currency_symbol'] }} {{ number_format($order->items->sum(fn($i) => $i->price * $i->quantity)) }}
             </td>
         </tr>
         <tr>
             <td>Shipping</td>
             <td class="text-right">
-                {{ $store['currency_symbol'] }}{{ number_format($order->total - $order->items->sum(fn($i) => $i->price * $i->quantity), 2) }}
+                {{ $store['currency_symbol'] }} {{ number_format($order->total - $order->items->sum(fn($i) => $i->price * $i->quantity)) }}
             </td>
         </tr>
         <tr class="grand">
             <td>Total</td>
-            <td class="text-right">{{ $store['currency_symbol'] }}{{ number_format($order->total, 2) }}</td>
+            <td class="text-right">{{ $store['currency_symbol'] }} {{ number_format($order->total) }}</td>
         </tr>
     </table>
 

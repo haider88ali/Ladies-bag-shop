@@ -2,16 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\IdentifiesCart;
 use App\Models\CartItem;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class CartController extends Controller
 {
-    public function index()
+    use IdentifiesCart;
+
+    public function index(Request $request)
     {
         $cartItems = CartItem::with('product')
-            ->where('user_id', auth()->id())
+            ->where($this->cartOwner($request))
             ->get();
 
         return Inertia::render('Cart', [
@@ -27,7 +30,9 @@ class CartController extends Controller
             'selected_color' => 'nullable|string',
         ]);
 
-        $existing = CartItem::where('user_id', auth()->id())
+        $owner = $this->cartOwner($request);
+
+        $existing = CartItem::where($owner)
             ->where('product_id', $request->product_id)
             ->first();
 
@@ -35,7 +40,7 @@ class CartController extends Controller
             $existing->update(['quantity' => $existing->quantity + ($request->quantity ?? 1)]);
         } else {
             CartItem::create([
-                'user_id' => auth()->id(),
+                ...$owner,
                 'product_id' => $request->product_id,
                 'quantity' => $request->quantity ?? 1,
                 'selected_color' => $request->selected_color,
@@ -47,9 +52,7 @@ class CartController extends Controller
 
     public function update(Request $request, CartItem $cartItem)
     {
-        if ($cartItem->user_id !== auth()->id()) {
-            abort(403);
-        }
+        $this->authorizeCartItem($request, $cartItem);
 
         $request->validate(['quantity' => 'required|integer|min:1|max:10']);
         $cartItem->update(['quantity' => $request->quantity]);
@@ -57,22 +60,35 @@ class CartController extends Controller
         return back();
     }
 
-    public function destroy(CartItem $cartItem)
+    public function destroy(Request $request, CartItem $cartItem)
     {
-        if ($cartItem->user_id !== auth()->id()) {
-            abort(403);
-        }
+        $this->authorizeCartItem($request, $cartItem);
 
         $cartItem->delete();
         return back()->with('success', 'Item removed from cart.');
     }
 
-    public function count()
+    public function count(Request $request)
     {
-        $count = auth()->check()
-            ? CartItem::where('user_id', auth()->id())->sum('quantity')
-            : 0;
+        $count = CartItem::where($this->cartOwner($request))->sum('quantity');
 
         return response()->json(['count' => $count]);
+    }
+
+    /** Lightweight JSON feed for the header's cart drawer (avoids a full Inertia page render). */
+    public function items(Request $request)
+    {
+        $cartItems = CartItem::with('product')->where($this->cartOwner($request))->get();
+
+        return response()->json(['cartItems' => $cartItems]);
+    }
+
+    private function authorizeCartItem(Request $request, CartItem $cartItem): void
+    {
+        foreach ($this->cartOwner($request) as $key => $value) {
+            if ($cartItem->{$key} !== $value) {
+                abort(403);
+            }
+        }
     }
 }

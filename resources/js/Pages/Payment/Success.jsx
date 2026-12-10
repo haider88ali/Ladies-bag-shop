@@ -1,14 +1,18 @@
 import MainLayout from '../../Layouts/MainLayout';
+import Seo from '../../Components/Seo';
 import { Link } from '@inertiajs/react';
+import { useMoney } from '../../utils/money';
 import { CheckCircle } from 'lucide-react';
 
 export default function PaymentSuccess({ order }) {
+    const money = useMoney();
     const primaryImage = (product) => {
         return product?.images?.[0] || 'https://placehold.co/100x120/F5E6D8/8B5E3C?text=Product';
     };
 
     return (
         <MainLayout>
+            <Seo title="Payment Successful" noindex />
             <div className="max-w-2xl mx-auto px-4 py-16 md:py-24 text-center">
                 <div className="w-20 h-20 mx-auto mb-6 bg-green-100 rounded-full flex items-center justify-center">
                     <CheckCircle size={40} className="text-green-600" />
@@ -37,7 +41,7 @@ export default function PaymentSuccess({ order }) {
                             </div>
                             <div className="flex justify-between border-t border-gray-100 pt-2 mt-2">
                                 <span className="font-bold">Total</span>
-                                <span className="font-bold text-lg text-primary-dark">${Number(order.total).toFixed(2)}</span>
+                                <span className="font-bold text-lg text-primary-dark">{money(order.total)}</span>
                             </div>
                         </div>
 
@@ -50,7 +54,7 @@ export default function PaymentSuccess({ order }) {
                                             <p className="font-medium">{item.product?.name}</p>
                                             <p className="text-gray-400 text-xs">{item.product?.category} &middot; Qty: {item.quantity}</p>
                                         </div>
-                                        <span className="text-sm font-semibold">${(item.price * item.quantity).toFixed(2)}</span>
+                                        <span className="text-sm font-semibold">{money(item.price * item.quantity)}</span>
                                     </div>
                                 ))}
                             </div>

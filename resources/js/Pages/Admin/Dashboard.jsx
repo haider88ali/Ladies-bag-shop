@@ -1,7 +1,8 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, Link } from '@inertiajs/react';
+import { useMoney } from '../../utils/money';
 import {
-    DollarSign,
+    Banknote,
     ShoppingCart,
     Clock,
     Package,
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react';
 
 const cards = [
-    { key: 'total_revenue', label: 'Total Revenue', icon: DollarSign, color: 'bg-orange-50 text-orange-600', format: (v) => `$${Number(v).toFixed(2)}` },
+    { key: 'total_revenue', label: 'Total Revenue', icon: Banknote, color: 'bg-orange-50 text-orange-600', format: (v, money) => money(v) },
     { key: 'orders_count', label: 'Total Orders', icon: ShoppingCart, color: 'bg-blue-50 text-blue-600' },
     { key: 'pending_orders', label: 'Pending Orders', icon: Clock, color: 'bg-amber-50 text-amber-600' },
     { key: 'products_count', label: 'Products', icon: Package, color: 'bg-emerald-50 text-emerald-600' },
@@ -19,6 +20,7 @@ const cards = [
 ];
 
 export default function Dashboard({ stats, recentOrders, lowStockProducts }) {
+    const money = useMoney();
     return (
         <AdminLayout header="Dashboard">
             <Head title="Admin Dashboard" />
@@ -35,7 +37,7 @@ export default function Dashboard({ stats, recentOrders, lowStockProducts }) {
                         <div>
                             <p className="text-sm text-gray-500">{label}</p>
                             <p className="mt-0.5 text-2xl font-semibold text-gray-900">
-                                {format ? format(stats[key]) : stats[key]}
+                                {format ? format(stats[key], money) : stats[key]}
                             </p>
                         </div>
                     </div>
@@ -78,7 +80,7 @@ export default function Dashboard({ stats, recentOrders, lowStockProducts }) {
                                         </p>
                                     </td>
                                     <td className="px-6 py-3 text-right text-gray-700">
-                                        ${Number(order.total).toFixed(2)}
+                                        {money(order.total)}
                                     </td>
                                     <td className="px-6 py-3 text-right capitalize text-gray-500">
                                         {order.status}
@@ -121,7 +123,7 @@ export default function Dashboard({ stats, recentOrders, lowStockProducts }) {
                                         </Link>
                                     </td>
                                     <td className="px-6 py-3 text-right text-gray-700">
-                                        ${Number(product.price).toFixed(2)}
+                                        {money(product.price)}
                                     </td>
                                     <td className="px-6 py-3 text-right font-semibold text-red-600">
                                         {product.stock} left

@@ -2,20 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\IdentifiesCart;
+use App\Mail\OrderPlaced;
 use App\Models\CartItem;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 class CheckoutController extends Controller
 {
-    public function index()
+    use IdentifiesCart;
+
+    public function index(Request $request)
     {
         $cartItems = CartItem::with('product')
-            ->where('user_id', auth()->id())
+            ->where($this->cartOwner($request))
             ->get();
 
         if ($cartItems->isEmpty()) {
@@ -31,15 +36,21 @@ class CheckoutController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $rules = [
             'shipping_address' => 'required|string|max:500',
             'city' => 'required|string|max:100',
             'phone' => 'required|string|max:20',
             'payment_method' => 'required|in:cod,card',
-        ]);
+        ];
+
+        if (! auth()->check()) {
+            $rules['email'] = 'required|email|max:255';
+        }
+
+        $request->validate($rules);
 
         $cartItems = CartItem::with('product')
-            ->where('user_id', auth()->id())
+            ->where($this->cartOwner($request))
             ->get();
 
         if ($cartItems->isEmpty()) {
@@ -53,11 +64,13 @@ class CheckoutController extends Controller
             }
         }
 
-        $shipping = $total >= (float) Setting::get('free_shipping_threshold', 150) ? 0 : (float) Setting::get('shipping_fee', 15);
+        $shipping = $total >= (float) Setting::get('free_shipping_threshold', 10000) ? 0 : (float) Setting::get('shipping_fee', 250);
 
         $order = Order::create([
-            'order_number' => 'LUXE-' . strtoupper(Str::random(8)),
+            'order_number' => 'ZENUXRY-' . strtoupper(Str::random(8)),
             'user_id' => auth()->id(),
+            'email' => auth()->user()->email ?? $request->email,
+            'guest_token' => auth()->check() ? null : (string) Str::uuid(),
             'total' => $total + $shipping,
             'shipping_address' => $request->shipping_address,
             'city' => $request->city,
@@ -78,7 +91,15 @@ class CheckoutController extends Controller
             $item->product->decrement('stock', $item->quantity);
         }
 
-        CartItem::where('user_id', auth()->id())->delete();
+        CartItem::where($this->cartOwner($request))->delete();
+
+        $order->load('items.product');
+        rescue(fn () => Mail::to($order->user->email ?? $order->email)->send(new OrderPlaced($order)));
+
+        if ($order->guest_token) {
+            return redirect()->route('orders.guest-show', ['order' => $order, 'token' => $order->guest_token])
+                ->with('success', 'Order placed successfully!');
+        }
 
         return redirect()->route('orders.show', $order)->with('success', 'Order placed successfully!');
     }

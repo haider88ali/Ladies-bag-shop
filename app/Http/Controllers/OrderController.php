@@ -33,4 +33,19 @@ class OrderController extends Controller
             'whatsappNumber' => Setting::get('whatsapp_number', ''),
         ]);
     }
+
+    /** Confirmation page for guest checkouts, unlocked by the one-time token issued at checkout. */
+    public function guestShow(Order $order, string $token)
+    {
+        if (! $order->guest_token || ! hash_equals($order->guest_token, $token)) {
+            abort(403);
+        }
+
+        $order->load('items.product');
+
+        return Inertia::render('Orders/Show', [
+            'order' => $order,
+            'whatsappNumber' => Setting::get('whatsapp_number', ''),
+        ]);
+    }
 }

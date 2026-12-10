@@ -46,4 +46,9 @@ return [
         'mode' => env('PAYPAL_MODE', 'sandbox'),
     ],
 
+    'whatsapp_ai' => [
+        'url' => env('WHATSAPP_AI_URL'),
+        'key' => env('WHATSAPP_AI_KEY'),
+    ],
+
 ];

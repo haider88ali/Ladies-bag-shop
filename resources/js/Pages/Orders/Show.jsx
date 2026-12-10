@@ -1,5 +1,7 @@
 import MainLayout from '../../Layouts/MainLayout';
+import Seo from '../../Components/Seo';
 import { Link } from '@inertiajs/react';
+import { useMoney } from '../../utils/money';
 import { ChevronRight, CheckCircle, MessageCircle } from 'lucide-react';
 
 const statusColor = {
@@ -11,6 +13,7 @@ const statusColor = {
 };
 
 export default function OrderShow({ order, whatsappNumber }) {
+    const money = useMoney();
     const primaryImage = (product) => {
         return product?.images?.[0] || 'https://placehold.co/100x100/F5E6D8/8B5E3C?text=Product';
     };
@@ -22,7 +25,7 @@ export default function OrderShow({ order, whatsappNumber }) {
         const message =
             `Hi! I'd like to confirm my order ${order.order_number}\n\n` +
             `${itemLines}\n\n` +
-            `Total: $${Number(order.total).toFixed(2)}\n` +
+            `Total: ${money(order.total)}\n` +
             `Payment: ${order.payment_method === 'cod' ? 'Cash on Delivery' : 'Card'}\n` +
             `Address: ${order.shipping_address}, ${order.city}\n` +
             `Phone: ${order.phone}`;
@@ -31,6 +34,7 @@ export default function OrderShow({ order, whatsappNumber }) {
 
     return (
         <MainLayout>
+            <Seo title={`Order ${order.order_number}`} noindex />
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div className="flex items-center gap-2 text-xs text-gray-400 uppercase tracking-wider mb-8">
                     <Link href="/" className="hover:text-primary">Home</Link>
@@ -85,8 +89,8 @@ export default function OrderShow({ order, whatsappNumber }) {
                                 <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
                             </div>
                             <div className="text-right">
-                                <p className="font-bold text-primary-dark">${(item.price * item.quantity).toFixed(2)}</p>
-                                <p className="text-sm text-gray-400">${Number(item.price).toFixed(2)} each</p>
+                                <p className="font-bold text-primary-dark">{money(item.price * item.quantity)}</p>
+                                <p className="text-sm text-gray-400">{money(item.price)} each</p>
                             </div>
                         </div>
                     ))}
@@ -97,7 +101,7 @@ export default function OrderShow({ order, whatsappNumber }) {
                     <div className="space-y-3 text-sm max-w-xs ml-auto">
                         <div className="flex justify-between font-bold text-lg border-t border-gray-100 pt-3">
                             <span>Total</span>
-                            <span className="text-primary-dark">${Number(order.total).toFixed(2)}</span>
+                            <span className="text-primary-dark">{money(order.total)}</span>
                         </div>
                     </div>
                     <div className="mt-6 pt-6 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-6">

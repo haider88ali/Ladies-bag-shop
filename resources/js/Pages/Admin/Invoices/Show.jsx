@@ -64,8 +64,8 @@ export default function Show({ order, store }) {
                         <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">
                             Billed To
                         </p>
-                        <p className="font-medium text-gray-800">{order.user?.name}</p>
-                        <p className="text-gray-500">{order.user?.email}</p>
+                        <p className="font-medium text-gray-800">{order.user?.name || 'Guest'}</p>
+                        <p className="text-gray-500">{order.user?.email || order.email}</p>
                         <p className="text-gray-500">{order.shipping_address}</p>
                         <p className="text-gray-500">{order.city}</p>
                         <p className="text-gray-500">{order.phone}</p>

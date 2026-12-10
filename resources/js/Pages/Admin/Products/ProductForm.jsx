@@ -6,6 +6,7 @@ import InputError from '@/Components/InputError';
 import AdminButton from '@/Components/AdminButton';
 import ImageDropzone from '@/Components/ImageDropzone';
 import { Link } from '@inertiajs/react';
+import { useMoney } from '../../../utils/money';
 import { Tag, X } from 'lucide-react';
 import { useState } from 'react';
 
@@ -20,22 +21,47 @@ function Card({ title, children }) {
     );
 }
 
-export default function ProductForm({ data, setData, errors, processing, onSubmit, submitLabel, categories = [] }) {
+export default function ProductForm({ data, setData, errors, processing, onSubmit, submitLabel, categories = [], colorGroups = [] }) {
+    const money = useMoney();
     const [swatch, setSwatch] = useState('#000000');
+    const [previewColor, setPreviewColor] = useState(null);
     const category = categories.find((c) => String(c.id) === String(data.category_id));
+    const previewImage = (previewColor !== null && data.color_variants?.[previewColor]?.images?.[0]) || data.images?.[0];
     const discount =
         data.original_price && data.price && data.original_price > data.price
             ? Math.round(((data.original_price - data.price) / data.original_price) * 100)
             : null;
 
     function addSwatch() {
-        if (!data.color_variants?.includes(swatch)) {
-            setData('color_variants', [...(data.color_variants || []), swatch]);
+        if (!data.color_variants?.some((c) => c.hex === swatch)) {
+            setData('color_variants', [...(data.color_variants || []), { hex: swatch, name: '', images: [] }]);
         }
     }
 
     function removeSwatch(hex) {
-        setData('color_variants', (data.color_variants || []).filter((c) => c !== hex));
+        setData('color_variants', (data.color_variants || []).filter((c) => c.hex !== hex));
+    }
+
+    function renameSwatch(hex, name) {
+        setData('color_variants', (data.color_variants || []).map((c) => (c.hex === hex ? { ...c, name } : c)));
+    }
+
+    function handleMainImagesChange(images) {
+        setData('images', images);
+        // A photo removed from the main gallery can't stay tagged under a color either.
+        setData('color_variants', (data.color_variants || []).map((c) => ({
+            ...c,
+            images: (c.images || []).filter((url) => images.includes(url)),
+        })));
+    }
+
+    function toggleSwatchImage(hex, url) {
+        setData('color_variants', (data.color_variants || []).map((c) => {
+            if (c.hex !== hex) return c;
+            const images = c.images?.includes(url) ? c.images.filter((i) => i !== url) : [...(c.images || []), url];
+            return { ...c, images };
+        }));
+        setPreviewColor((data.color_variants || []).findIndex((c) => c.hex === hex));
     }
 
     return (
@@ -44,8 +70,8 @@ export default function ProductForm({ data, setData, errors, processing, onSubmi
             <div className="lg:col-span-1">
                 <div className="sticky top-24 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
                     <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-xl bg-gray-100">
-                        {data.images?.[0] ? (
-                            <img src={data.images[0]} alt="" className="h-full w-full object-cover" />
+                        {previewImage ? (
+                            <img src={previewImage} alt="" className="h-full w-full object-cover" />
                         ) : (
                             <span className="text-sm text-gray-400">No image yet</span>
                         )}
@@ -65,11 +91,11 @@ export default function ProductForm({ data, setData, errors, processing, onSubmi
                         <div className="mt-1 flex items-center gap-2">
                             {discount && (
                                 <span className="text-gray-400 line-through">
-                                    ${Number(data.original_price).toFixed(0)}
+                                    {money(data.original_price)}
                                 </span>
                             )}
                             <span className="text-xl font-bold text-gray-900">
-                                ${data.price ? Number(data.price).toFixed(0) : '0'}
+                                {money(data.price)}
                             </span>
                             {discount && (
                                 <span className="text-sm font-medium text-emerald-600">
@@ -82,17 +108,23 @@ export default function ProductForm({ data, setData, errors, processing, onSubmi
                     {data.color_variants?.length > 0 && (
                         <div className="mt-4">
                             <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
-                                Colors
+                                Colors — click to preview
                             </p>
                             <div className="mt-2 flex flex-wrap gap-2">
-                                {data.color_variants.map((hex) => (
-                                    <span
-                                        key={hex}
-                                        className="h-7 w-7 rounded-full ring-1 ring-black/10"
-                                        style={{ backgroundColor: hex }}
+                                {data.color_variants.map((c, i) => (
+                                    <button
+                                        type="button"
+                                        key={c.hex}
+                                        title={c.name || `Color ${i + 1}`}
+                                        onClick={() => setPreviewColor(previewColor === i ? null : i)}
+                                        className={`h-7 w-7 rounded-full ring-1 ring-black/10 transition-all ${previewColor === i ? 'ring-2 ring-offset-2 ring-gray-900' : ''}`}
+                                        style={{ backgroundColor: c.hex }}
                                     />
                                 ))}
                             </div>
+                            {previewColor !== null && !data.color_variants[previewColor]?.images?.length && (
+                                <p className="mt-1.5 text-xs text-amber-600">No photo assigned to this color yet — showing the main photo instead.</p>
+                            )}
                         </div>
                     )}
 
@@ -119,7 +151,7 @@ export default function ProductForm({ data, setData, errors, processing, onSubmi
                 <Card title="Add Product Photo">
                     <ImageDropzone
                         images={data.images || []}
-                        onChange={(images) => setData('images', images)}
+                        onChange={handleMainImagesChange}
                     />
                     <InputError message={errors.images} className="mt-2" />
                 </Card>
@@ -171,6 +203,45 @@ export default function ProductForm({ data, setData, errors, processing, onSubmi
                         </div>
 
                         <div>
+                            <AdminLabel htmlFor="color_hex" value="Swatch Color" />
+                            <div className="flex items-center gap-2">
+                                <input
+                                    type="color"
+                                    value={data.color_hex || '#000000'}
+                                    onChange={(e) => setData('color_hex', e.target.value)}
+                                    className="h-9 w-9 shrink-0 cursor-pointer rounded-lg border border-gray-200 p-0.5"
+                                />
+                                <AdminInput
+                                    id="color_hex"
+                                    placeholder="#8B5E3C"
+                                    value={data.color_hex || ''}
+                                    onChange={(e) => setData('color_hex', e.target.value)}
+                                />
+                            </div>
+                            <InputError message={errors.color_hex} className="mt-2" />
+                        </div>
+
+                        <div className="sm:col-span-2">
+                            <AdminLabel htmlFor="color_group" value="Link to Other Colors (optional)" />
+                            <AdminInput
+                                id="color_group"
+                                list="color-groups"
+                                placeholder="e.g. sienna-tote — use the same value on each color's product"
+                                value={data.color_group || ''}
+                                onChange={(e) => setData('color_group', e.target.value)}
+                            />
+                            <datalist id="color-groups">
+                                {colorGroups.map((g) => (
+                                    <option key={g} value={g} />
+                                ))}
+                            </datalist>
+                            <p className="mt-1 text-xs text-gray-400">
+                                If this bag comes in other colors as separate products, give each one the same group name here. Customers will see the colors as swatches and can switch between them.
+                            </p>
+                            <InputError message={errors.color_group} className="mt-2" />
+                        </div>
+
+                        <div>
                             <AdminLabel htmlFor="stock" value="Stock" />
                             <AdminInput
                                 id="stock"
@@ -209,21 +280,52 @@ export default function ProductForm({ data, setData, errors, processing, onSubmi
 
                     <div className="mt-6">
                         <AdminLabel value="Color Variants" />
-                        <div className="mt-2 flex flex-wrap items-center gap-2">
-                            {(data.color_variants || []).map((hex) => (
-                                <span
-                                    key={hex}
-                                    className="flex items-center gap-1 rounded-full py-1 pl-1 pr-2 text-xs ring-1 ring-gray-200"
-                                >
-                                    <span
-                                        className="h-5 w-5 rounded-full ring-1 ring-black/10"
-                                        style={{ backgroundColor: hex }}
-                                    />
-                                    <button type="button" onClick={() => removeSwatch(hex)}>
-                                        <X className="h-3 w-3 text-gray-400 hover:text-red-500" />
-                                    </button>
-                                </span>
+                        <p className="mt-1 text-xs text-gray-400">
+                            Add a color, then pick which uploaded photos show it. Customers see those photos when they tap this color on the product page. Leave none picked to just use the main photos.
+                        </p>
+
+                        <div className="mt-3 space-y-3">
+                            {(data.color_variants || []).map((c) => (
+                                <div key={c.hex} className="rounded-xl border border-gray-200 p-3">
+                                    <div className="flex items-center gap-2">
+                                        <span
+                                            className="h-6 w-6 shrink-0 rounded-full ring-1 ring-black/10"
+                                            style={{ backgroundColor: c.hex }}
+                                        />
+                                        <input
+                                            type="text"
+                                            value={c.name || ''}
+                                            onChange={(e) => renameSwatch(c.hex, e.target.value)}
+                                            placeholder="Color name, e.g. Black"
+                                            className="flex-1 rounded-md border border-gray-200 px-2 py-1 text-sm focus:border-primary-dark focus:outline-none"
+                                        />
+                                        <button type="button" onClick={() => removeSwatch(c.hex)}>
+                                            <X className="h-4 w-4 text-gray-400 hover:text-red-500" />
+                                        </button>
+                                    </div>
+
+                                    {data.images?.length > 0 && (
+                                        <div className="mt-2 flex flex-wrap gap-2">
+                                            {data.images.map((url) => {
+                                                const picked = c.images?.includes(url);
+                                                return (
+                                                    <button
+                                                        key={url}
+                                                        type="button"
+                                                        onClick={() => toggleSwatchImage(c.hex, url)}
+                                                        className={`h-12 w-12 overflow-hidden rounded-lg ring-2 transition-all ${picked ? 'ring-primary-dark' : 'ring-transparent opacity-50 hover:opacity-80'}`}
+                                                    >
+                                                        <img src={url} alt="" className="h-full w-full object-cover" />
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                    )}
+                                </div>
                             ))}
+                        </div>
+
+                        <div className="mt-3 flex items-center gap-2">
                             <input
                                 type="color"
                                 value={swatch}

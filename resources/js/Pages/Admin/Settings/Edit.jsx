@@ -13,6 +13,8 @@ export default function Edit({ settings }) {
         free_shipping_threshold: settings.free_shipping_threshold,
         shipping_fee: settings.shipping_fee,
         whatsapp_number: settings.whatsapp_number,
+        meta_description: settings.meta_description,
+        meta_keywords: settings.meta_keywords,
     });
 
     function submit(e) {
@@ -93,6 +95,40 @@ export default function Edit({ settings }) {
                             onChange={(e) => setData('shipping_fee', e.target.value)}
                         />
                         <InputError message={errors.shipping_fee} className="mt-2" />
+                    </div>
+                </div>
+
+                <div className="border-t border-gray-100 pt-6">
+                    <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-gray-700">SEO</h2>
+
+                    <div className="space-y-6">
+                        <div>
+                            <AdminLabel htmlFor="meta_description" value="Default Meta Description" />
+                            <textarea
+                                id="meta_description"
+                                rows={3}
+                                maxLength={300}
+                                value={data.meta_description || ''}
+                                onChange={(e) => setData('meta_description', e.target.value)}
+                                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm focus:border-primary-dark focus:ring-1 focus:ring-primary-dark"
+                            />
+                            <p className="mt-1 text-xs text-gray-400">Shown in Google search results for the homepage and any page without its own description. Keep it under ~160 characters.</p>
+                            <InputError message={errors.meta_description} className="mt-2" />
+                        </div>
+
+                        <div>
+                            <AdminLabel htmlFor="meta_keywords" value="Default Keywords (comma-separated)" />
+                            <textarea
+                                id="meta_keywords"
+                                rows={2}
+                                maxLength={500}
+                                value={data.meta_keywords || ''}
+                                onChange={(e) => setData('meta_keywords', e.target.value)}
+                                className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm focus:border-primary-dark focus:ring-1 focus:ring-primary-dark"
+                            />
+                            <p className="mt-1 text-xs text-gray-400">e.g. ladies bags, women handbags, tote bags Pakistan. Product pages add their own name, category and color on top of these.</p>
+                            <InputError message={errors.meta_keywords} className="mt-2" />
+                        </div>
                     </div>
                 </div>
 

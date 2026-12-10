@@ -2,6 +2,7 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import AdminInput from '@/Components/Admin/AdminInput';
 import AdminSelect from '@/Components/Admin/AdminSelect';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { useMoney } from '../../../utils/money';
 import { Eye, Search } from 'lucide-react';
 
 const statuses = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
@@ -15,6 +16,7 @@ const statusColors = {
 };
 
 export default function Index({ orders, filters }) {
+    const money = useMoney();
     const { data, setData, get } = useForm({
         search: filters.search || '',
         status: filters.status || '',
@@ -95,10 +97,10 @@ export default function Index({ orders, filters }) {
                                         {order.order_number}
                                     </td>
                                     <td className="px-6 py-4 text-gray-600">
-                                        {order.user?.name}
+                                        {order.user?.name || `${order.email || 'Guest'} (guest)`}
                                     </td>
                                     <td className="px-6 py-4 text-gray-700">
-                                        ${Number(order.total).toFixed(2)}
+                                        {money(order.total)}
                                     </td>
                                     <td className="px-6 py-4 capitalize text-gray-500">
                                         {order.payment_method} / {order.payment_status}

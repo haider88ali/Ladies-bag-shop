@@ -2,14 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Banner;
 use App\Models\Category;
+use App\Models\InstagramPost;
 use App\Models\Product;
+use App\Models\Testimonial;
 use Inertia\Inertia;
 
 class HomeController extends Controller
 {
     public function index()
     {
+        $banners = Banner::where('position', 'hero')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
+        $promoBanner = Banner::where('position', 'promo')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->first();
+        $testimonials = Testimonial::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
+        $instagramPosts = InstagramPost::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
+
         // Newest first, same order as the shop page.
         $featured = Product::where('is_featured', true)->whereNotIn('category', Category::HIDDEN)
             ->latest()->latest('id')->limit(8)->get()
@@ -39,6 +47,10 @@ class HomeController extends Controller
             'featuredProducts' => $featured,
             'newArrivals' => $newArrivals,
             'categories' => $categories,
+            'banners' => $banners,
+            'promoBanner' => $promoBanner,
+            'testimonials' => $testimonials,
+            'instagramPosts' => $instagramPosts,
         ]);
     }
 }

@@ -4,9 +4,10 @@ export default function GuestLayout({ children }) {
     return (
         <div className="flex min-h-screen flex-col items-center bg-cream pt-6 sm:justify-center sm:pt-0">
             <div className="mb-6">
-                <Link href="/">
+                <Link href="/" className="flex flex-col items-center gap-2">
+                    <img src="/images/logo.png" alt="ZENUXRY" className="h-20 w-20 rounded-full object-cover" />
                     <h1 className="font-display text-4xl font-bold text-primary-dark tracking-tight">
-                        LUXE<span className="text-gold">.</span>
+                        ZENUXRY<span className="text-gold">.</span>
                     </h1>
                 </Link>
             </div>

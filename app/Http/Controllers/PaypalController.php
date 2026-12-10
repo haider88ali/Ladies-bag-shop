@@ -2,17 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\IdentifiesCart;
+use App\Mail\OrderPlaced;
 use App\Models\CartItem;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 class PaypalController extends Controller
 {
+    use IdentifiesCart;
+
     private function getAccessToken(): string
     {
         $mode = config('services.paypal.mode');
@@ -39,13 +44,22 @@ class PaypalController extends Controller
 
     public function checkout(Request $request)
     {
-        $request->validate([
+        // PayPal does not support PKR, so it is switched off until a USD conversion is added.
+        return back()->withErrors(['payment_method' => 'PayPal is not available. Please pay by card or Cash on Delivery.']);
+
+        $rules = [
             'shipping_address' => 'required|string|max:500',
             'city' => 'required|string|max:100',
             'phone' => 'required|string|max:20',
-        ]);
+        ];
 
-        $cartItems = CartItem::with('product')->where('user_id', auth()->id())->get();
+        if (! auth()->check()) {
+            $rules['email'] = 'required|email|max:255';
+        }
+
+        $request->validate($rules);
+
+        $cartItems = CartItem::with('product')->where($this->cartOwner($request))->get();
 
         if ($cartItems->isEmpty()) {
             return back()->withErrors(['cart' => 'Your cart is empty.']);
@@ -58,11 +72,13 @@ class PaypalController extends Controller
         }
 
         $total = $cartItems->sum(fn($item) => $item->product->price * $item->quantity);
-        $shipping = $total >= (float) Setting::get('free_shipping_threshold', 150) ? 0 : (float) Setting::get('shipping_fee', 15);
+        $shipping = $total >= (float) Setting::get('free_shipping_threshold', 10000) ? 0 : (float) Setting::get('shipping_fee', 250);
 
         $order = Order::create([
-            'order_number' => 'LUXE-' . strtoupper(Str::random(8)),
+            'order_number' => 'ZENUXRY-' . strtoupper(Str::random(8)),
             'user_id' => auth()->id(),
+            'email' => auth()->user()->email ?? $request->email,
+            'guest_token' => auth()->check() ? null : (string) Str::uuid(),
             'total' => $total + $shipping,
             'shipping_address' => $request->shipping_address,
             'city' => $request->city,
@@ -96,9 +112,9 @@ class PaypalController extends Controller
                     ],
                 ]],
                 'application_context' => [
-                    'return_url' => route('paypal.success') . '?order_id=' . $order->id,
-                    'cancel_url' => route('payment.cancel') . '?order_id=' . $order->id,
-                    'brand_name' => 'LUXE Bags',
+                    'return_url' => route('paypal.success') . '?order_id=' . $order->id . '&guest_token=' . $order->guest_token,
+                    'cancel_url' => route('payment.cancel') . '?order_id=' . $order->id . '&guest_token=' . $order->guest_token,
+                    'brand_name' => 'Zenuxry',
                     'user_action' => 'PAY_NOW',
                 ],
             ]);
@@ -121,9 +137,7 @@ class PaypalController extends Controller
     {
         $order = Order::findOrFail($request->order_id);
 
-        if ($order->user_id !== auth()->id()) {
-            abort(403);
-        }
+        $this->authorizeOrder($request, $order);
 
         $token = $request->token;
 
@@ -142,7 +156,10 @@ class PaypalController extends Controller
                     'status' => 'processing',
                 ]);
 
-                CartItem::where('user_id', auth()->id())->delete();
+                CartItem::where($this->cartOwner($request))->delete();
+
+                $order->load('items.product');
+                rescue(fn () => Mail::to($order->user->email ?? $order->email)->send(new OrderPlaced($order)));
             }
         }
 

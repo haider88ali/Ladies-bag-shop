@@ -2,7 +2,9 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import AdminInput from '@/Components/Admin/AdminInput';
 import AdminButton from '@/Components/AdminButton';
 import InputError from '@/Components/InputError';
+import ImageDropzone from '@/Components/ImageDropzone';
 import { Head, router, useForm } from '@inertiajs/react';
+import { useMoney } from '../../../utils/money';
 import { useState } from 'react';
 import { Eye, Pencil, Trash2, Plus, X, Tags } from 'lucide-react';
 
@@ -14,6 +16,7 @@ const tileColors = [
 ];
 
 export default function Index({ categories }) {
+    const money = useMoney();
     const [showCreate, setShowCreate] = useState(false);
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
@@ -58,7 +61,7 @@ export default function Index({ categories }) {
 
     const priceRange = (c) =>
         c.products_min_price
-            ? `$${Math.round(c.products_min_price)} to $${Math.round(c.products_max_price)}`
+            ? `${money(c.products_min_price)} to ${money(c.products_max_price)}`
             : '—';
 
     return (
@@ -118,38 +121,38 @@ export default function Index({ categories }) {
                 {showCreate && (
                     <form
                         onSubmit={submitNew}
-                        className="mx-6 mb-5 flex flex-wrap items-start gap-3 rounded-xl bg-gray-50 p-4"
+                        className="mx-6 mb-5 space-y-4 rounded-xl bg-gray-50 p-4"
                     >
-                        <div>
-                            <AdminInput
-                                type="text"
-                                autoFocus
-                                value={data.name}
-                                onChange={(e) => setData('name', e.target.value)}
-                                placeholder="Category name"
-                            />
-                            <InputError message={errors.name} className="mt-1" />
+                        <div className="flex flex-wrap items-start gap-3">
+                            <div>
+                                <AdminInput
+                                    type="text"
+                                    autoFocus
+                                    value={data.name}
+                                    onChange={(e) => setData('name', e.target.value)}
+                                    placeholder="Category name"
+                                />
+                                <InputError message={errors.name} className="mt-1" />
+                            </div>
+                            <AdminButton type="submit" disabled={processing}>
+                                Save
+                            </AdminButton>
+                            <button
+                                type="button"
+                                onClick={() => setShowCreate(false)}
+                                className="rounded-lg p-2 text-gray-400 hover:bg-gray-200"
+                            >
+                                <X className="h-4 w-4" />
+                            </button>
                         </div>
-                        <div>
-                            <AdminInput
-                                type="text"
-                                value={data.image}
-                                onChange={(e) => setData('image', e.target.value)}
-                                placeholder="Image URL (optional)"
-                                className="w-72"
+                        <div className="max-w-sm">
+                            <ImageDropzone
+                                images={data.image ? [data.image] : []}
+                                onChange={(images) => setData('image', images[images.length - 1] || '')}
+                                uploadRoute="admin.categories.upload-image"
                             />
                             <InputError message={errors.image} className="mt-1" />
                         </div>
-                        <AdminButton type="submit" disabled={processing}>
-                            Save
-                        </AdminButton>
-                        <button
-                            type="button"
-                            onClick={() => setShowCreate(false)}
-                            className="rounded-lg p-2 text-gray-400 hover:bg-gray-200"
-                        >
-                            <X className="h-4 w-4" />
-                        </button>
                     </form>
                 )}
 
@@ -178,33 +181,36 @@ export default function Index({ categories }) {
                                         <td className="px-6 py-4" colSpan={5}>
                                             <form
                                                 onSubmit={(e) => submitEdit(e, category.id)}
-                                                className="flex flex-wrap items-center gap-2"
+                                                className="space-y-4"
                                             >
-                                                <AdminInput
-                                                    type="text"
-                                                    value={editForm.data.name}
-                                                    onChange={(e) => editForm.setData('name', e.target.value)}
-                                                />
-                                                <AdminInput
-                                                    type="text"
-                                                    value={editForm.data.image}
-                                                    onChange={(e) => editForm.setData('image', e.target.value)}
-                                                    placeholder="Image URL"
-                                                    className="w-72"
-                                                />
-                                                <button
-                                                    type="submit"
-                                                    className="rounded-lg bg-orange-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-orange-600"
-                                                >
-                                                    Save
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setEditingId(null)}
-                                                    className="text-sm text-gray-500 hover:underline"
-                                                >
-                                                    Cancel
-                                                </button>
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    <AdminInput
+                                                        type="text"
+                                                        value={editForm.data.name}
+                                                        onChange={(e) => editForm.setData('name', e.target.value)}
+                                                    />
+                                                    <button
+                                                        type="submit"
+                                                        className="rounded-lg bg-orange-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-orange-600"
+                                                    >
+                                                        Save
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setEditingId(null)}
+                                                        className="text-sm text-gray-500 hover:underline"
+                                                    >
+                                                        Cancel
+                                                    </button>
+                                                </div>
+                                                <div className="max-w-sm">
+                                                    <ImageDropzone
+                                                        images={editForm.data.image ? [editForm.data.image] : []}
+                                                        onChange={(images) => editForm.setData('image', images[images.length - 1] || '')}
+                                                        uploadRoute="admin.categories.upload-image"
+                                                    />
+                                                    <InputError message={editForm.errors.image} className="mt-1" />
+                                                </div>
                                             </form>
                                         </td>
                                     </tr>

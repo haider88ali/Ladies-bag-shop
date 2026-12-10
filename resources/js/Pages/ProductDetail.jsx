@@ -1,12 +1,15 @@
 import MainLayout from '../Layouts/MainLayout';
+import Seo from '../Components/Seo';
 import ProductCard from '../Components/ProductCard';
 import { useState } from 'react';
-import { router, usePage } from '@inertiajs/react';
-import { Heart, ShoppingBag, Star, Minus, Plus, Truck, Shield, RotateCcw, ChevronRight } from 'lucide-react';
+import { Link, router, usePage } from '@inertiajs/react';
+import { useMoney } from '../utils/money';
+import { Heart, ShoppingBag, Star, Minus, Plus, Truck, RotateCcw, ChevronRight } from 'lucide-react';
 
-export default function ProductDetail({ product, related = [] }) {
-    const { auth } = usePage().props;
-    const images = product.images || [];
+export default function ProductDetail({ product, related = [], colorSiblings = [] }) {
+    const { settings = {} } = usePage().props;
+    const money = useMoney();
+    const baseImages = product.images || [];
     const colors = product.color_variants || [];
 
     const [selectedImage, setSelectedImage] = useState(0);
@@ -15,21 +18,43 @@ export default function ProductDetail({ product, related = [] }) {
     const [liked, setLiked] = useState(false);
     const [activeTab, setActiveTab] = useState('description');
     const [adding, setAdding] = useState(false);
+    const [zoomStyle, setZoomStyle] = useState({ transformOrigin: 'center', transform: 'scale(1)' });
 
-    const colorNames = ['Cognac', 'Black', 'Cream', 'Gold', 'Rose', 'Tan', 'Brown', 'Ivory', 'Dark Brown'];
+    const handleImageMouseMove = (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        setZoomStyle({ transformOrigin: `${x}% ${y}%`, transform: 'scale(2.2)' });
+    };
+
+    const resetZoom = () => setZoomStyle({ transformOrigin: 'center', transform: 'scale(1)' });
+
+    const activeColor = colors[selectedColor];
+    // The gallery is always exactly the product's own photos — a color just jumps to its matching one.
+    const images = baseImages;
+
+    const selectColor = (i) => {
+        setSelectedColor(i);
+        const color = colors[i];
+        const targetIndex = color?.images?.length ? baseImages.indexOf(color.images[0]) : -1;
+        setSelectedImage(targetIndex >= 0 ? targetIndex : 0);
+        resetZoom();
+    };
+
+    const selectImage = (i) => {
+        setSelectedImage(i);
+        resetZoom();
+    };
 
     const addToCart = () => {
-        if (!auth?.user) {
-            router.visit(route('login'));
-            return;
-        }
         setAdding(true);
         router.post(route('cart.store'), {
             product_id: product.id,
             quantity,
-            selected_color: colorNames[selectedColor] || product.color,
+            selected_color: activeColor?.name || (colors.length > 0 ? `Option ${selectedColor + 1}` : product.color),
         }, {
             preserveScroll: true,
+            onSuccess: () => window.dispatchEvent(new CustomEvent('cart:added')),
             onFinish: () => setAdding(false),
         });
     };
@@ -42,8 +67,39 @@ export default function ProductDetail({ product, related = [] }) {
         'Dust bag included',
     ];
 
+    const seoKeywords = [product.name, product.category, product.color].filter(Boolean).join(', ');
+    const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        description: product.description,
+        image: baseImages,
+        category: product.category,
+        offers: {
+            '@type': 'Offer',
+            priceCurrency: 'PKR',
+            price: product.price,
+            availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        },
+        ...(product.reviews_count > 0 && {
+            aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: product.rating,
+                reviewCount: product.reviews_count,
+            },
+        }),
+    };
+
     return (
         <MainLayout>
+            <Seo
+                title={product.name}
+                description={product.description?.slice(0, 160)}
+                keywords={seoKeywords}
+                image={baseImages[0]}
+                type="product"
+                jsonLd={jsonLd}
+            />
             <div className="bg-white">
                 <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
                     <div className="flex items-center gap-2 text-xs text-gray-400 uppercase tracking-wider mb-8">
@@ -56,14 +112,23 @@ export default function ProductDetail({ product, related = [] }) {
                             {images.length > 1 && (
                                 <div className="hidden sm:flex flex-col gap-3">
                                     {images.map((img, i) => (
-                                        <button key={i} onClick={() => setSelectedImage(i)} className={`w-20 h-24 rounded-xl overflow-hidden border-2 transition-all ${i === selectedImage ? 'border-primary' : 'border-transparent opacity-60 hover:opacity-100'}`}>
+                                        <button key={i} onClick={() => selectImage(i)} className={`w-20 h-24 rounded-xl overflow-hidden border-2 transition-all ${i === selectedImage ? 'border-primary' : 'border-transparent opacity-60 hover:opacity-100'}`}>
                                             <img src={img} alt="" className="w-full h-full object-cover" />
                                         </button>
                                     ))}
                                 </div>
                             )}
-                            <div className="flex-1 aspect-[3/4] rounded-2xl overflow-hidden bg-blush">
-                                <img src={images[selectedImage] || images[0]} alt={product.name} className="w-full h-full object-cover" />
+                            <div
+                                className="flex-1 aspect-[3/4] rounded-2xl overflow-hidden bg-blush cursor-zoom-in"
+                                onMouseMove={handleImageMouseMove}
+                                onMouseLeave={resetZoom}
+                            >
+                                <img
+                                    src={images[selectedImage] || images[0]}
+                                    alt={product.name}
+                                    style={zoomStyle}
+                                    className="w-full h-full object-cover transition-transform duration-150 ease-out will-change-transform"
+                                />
                             </div>
                         </div>
 
@@ -80,21 +145,46 @@ export default function ProductDetail({ product, related = [] }) {
                                 <span className="text-sm text-gray-500">({product.reviews_count} reviews)</span>
                             </div>
                             <div className="flex items-center gap-3 mb-6">
-                                <span className="text-3xl font-bold text-primary-dark">${product.price}</span>
-                                {product.original_price && <span className="text-xl text-gray-400 line-through">${product.original_price}</span>}
+                                <span className="text-3xl font-bold text-primary-dark">{money(product.price)}</span>
+                                {product.original_price && <span className="text-xl text-gray-400 line-through">{money(product.original_price)}</span>}
                                 {product.discount > 0 && <span className="bg-accent text-white text-xs font-bold px-2.5 py-1 rounded-sm">-{product.discount}% OFF</span>}
                             </div>
                             <p className="text-gray-600 leading-relaxed mb-8">{product.description}</p>
 
-                            {/* Color */}
-                            {colors.length > 0 && (
+                            {/* Other colors — each is its own product page */}
+                            {colorSiblings.length > 0 && (
                                 <div className="mb-6">
                                     <p className="text-sm font-semibold text-gray-900 mb-3">
-                                        Color: <span className="font-normal text-gray-500">{colorNames[selectedColor] || product.color}</span>
+                                        Color: <span className="font-normal text-gray-500">{product.color}</span>
+                                    </p>
+                                    <div className="flex gap-3">
+                                        <span
+                                            title={product.color}
+                                            className="w-10 h-10 rounded-full ring-2 ring-primary ring-offset-2"
+                                            style={{ backgroundColor: product.color_hex || '#ccc' }}
+                                        />
+                                        {colorSiblings.map((sibling) => (
+                                            <Link
+                                                key={sibling.id}
+                                                href={`/product/${sibling.slug}`}
+                                                title={sibling.color}
+                                                className="w-10 h-10 rounded-full border-2 border-gray-200 hover:border-primary transition-all"
+                                                style={{ backgroundColor: sibling.color_hex || '#ccc' }}
+                                            />
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Color */}
+                            {colorSiblings.length === 0 && colors.length > 0 && (
+                                <div className="mb-6">
+                                    <p className="text-sm font-semibold text-gray-900 mb-3">
+                                        Color: <span className="font-normal text-gray-500">{activeColor?.name || `Option ${selectedColor + 1}`}</span>
                                     </p>
                                     <div className="flex gap-3">
                                         {colors.map((c, i) => (
-                                            <button key={i} onClick={() => setSelectedColor(i)} className={`w-10 h-10 rounded-full border-2 transition-all ${i === selectedColor ? 'ring-2 ring-primary ring-offset-2' : 'border-gray-200'}`} style={{ backgroundColor: c }} />
+                                            <button key={i} onClick={() => selectColor(i)} title={c.name || `Option ${i + 1}`} className={`w-10 h-10 rounded-full border-2 transition-all ${i === selectedColor ? 'ring-2 ring-primary ring-offset-2' : 'border-gray-200'}`} style={{ backgroundColor: c.hex ?? c }} />
                                         ))}
                                     </div>
                                 </div>
@@ -126,8 +216,8 @@ export default function ProductDetail({ product, related = [] }) {
                                 </button>
                             </div>
 
-                            <div className="grid grid-cols-3 gap-4 py-6 border-t border-gray-100">
-                                {[{ icon: Truck, label: 'Free Shipping' }, { icon: Shield, label: '2 Year Warranty' }, { icon: RotateCcw, label: '30-Day Returns' }].map(({ icon: Icon, label }) => (
+                            <div className="grid grid-cols-2 gap-4 py-6 border-t border-gray-100">
+                                {[{ icon: Truck, label: 'Free Shipping' }, { icon: RotateCcw, label: '7-Day Returns' }].map(({ icon: Icon, label }) => (
                                     <div key={label} className="text-center">
                                         <Icon size={20} className="mx-auto mb-1.5 text-primary" />
                                         <p className="text-xs text-gray-600 font-medium">{label}</p>

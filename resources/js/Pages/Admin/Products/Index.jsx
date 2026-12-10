@@ -1,9 +1,11 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import AdminInput from '@/Components/Admin/AdminInput';
 import { Head, Link, router, useForm } from '@inertiajs/react';
+import { useMoney } from '../../../utils/money';
 import { Eye, Pencil, Trash2, Plus, Search } from 'lucide-react';
 
 export default function Index({ products, filters }) {
+    const money = useMoney();
     const { data, setData, get } = useForm({ search: filters.search || '' });
 
     function handleSearch(e) {
@@ -97,7 +99,7 @@ export default function Index({ products, filters }) {
                                         {product.category}
                                     </td>
                                     <td className="px-6 py-4 text-gray-700">
-                                        ${Number(product.price).toFixed(2)}
+                                        {money(product.price)}
                                     </td>
                                     <td
                                         className={`px-6 py-4 font-medium ${
@@ -128,7 +130,7 @@ export default function Index({ products, filters }) {
                                     <td className="px-6 py-4">
                                         <div className="flex items-center justify-end gap-2">
                                             <Link
-                                                href={route('product.show', product.id)}
+                                                href={route('product.show', product.slug)}
                                                 title="View"
                                                 className="rounded-lg bg-gray-100 p-2 text-gray-600 hover:bg-gray-200"
                                             >

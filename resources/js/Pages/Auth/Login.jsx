@@ -4,7 +4,8 @@ import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
-import { Head, Link, useForm } from '@inertiajs/react';
+import Seo from '@/Components/Seo';
+import { Link, useForm } from '@inertiajs/react';
 
 export default function Login({ status, canResetPassword }) {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -23,7 +24,7 @@ export default function Login({ status, canResetPassword }) {
 
     return (
         <GuestLayout>
-            <Head title="Log in" />
+            <Seo title="Log in" noindex />
 
             {status && (
                 <div className="mb-4 text-sm font-medium text-green-600">
@@ -95,6 +96,16 @@ export default function Login({ status, canResetPassword }) {
                     </PrimaryButton>
                 </div>
             </form>
+
+            <p className="mt-6 text-center text-sm text-gray-600">
+                Don't have an account?{' '}
+                <Link
+                    href={route('register')}
+                    className="font-medium text-gray-900 underline hover:text-primary-dark"
+                >
+                    Create one
+                </Link>
+            </p>
         </GuestLayout>
     );
 }

@@ -30,6 +30,7 @@ class ProductController extends Controller
     {
         return Inertia::render('Admin/Products/Create', [
             'categories' => Category::orderBy('name')->get(['id', 'name']),
+            'colorGroups' => $this->existingColorGroups(),
         ]);
     }
 
@@ -38,6 +39,7 @@ class ProductController extends Controller
         $data = $this->validateProduct($request);
         $data['slug'] = $this->uniqueSlug($data['name']);
         $data['category'] = Category::find($data['category_id'])->name;
+        $data['color_group'] = $data['color_group'] ? Str::slug($data['color_group']) : null;
 
         Product::create($data);
 
@@ -49,6 +51,7 @@ class ProductController extends Controller
         return Inertia::render('Admin/Products/Edit', [
             'product' => $product,
             'categories' => Category::orderBy('name')->get(['id', 'name']),
+            'colorGroups' => $this->existingColorGroups(),
         ]);
     }
 
@@ -56,6 +59,7 @@ class ProductController extends Controller
     {
         $data = $this->validateProduct($request, $product->id);
         $data['category'] = Category::find($data['category_id'])->name;
+        $data['color_group'] = $data['color_group'] ? Str::slug($data['color_group']) : null;
 
         if ($data['name'] !== $product->name) {
             $data['slug'] = $this->uniqueSlug($data['name'], $product->id);
@@ -93,6 +97,8 @@ class ProductController extends Controller
             'original_price' => 'nullable|numeric|min:0',
             'category_id' => 'required|exists:categories,id',
             'color' => 'required|string|max:100',
+            'color_group' => 'nullable|string|max:100',
+            'color_hex' => 'nullable|string|max:20',
             'color_variants' => 'nullable|array',
             'images' => 'nullable|array',
             'images.*' => 'string',
@@ -103,6 +109,11 @@ class ProductController extends Controller
             'rating' => 'nullable|integer|min:1|max:5',
             'reviews_count' => 'nullable|integer|min:0',
         ]);
+    }
+
+    private function existingColorGroups()
+    {
+        return Product::whereNotNull('color_group')->distinct()->orderBy('color_group')->pluck('color_group');
     }
 
     private function uniqueSlug(string $name, ?int $ignoreId = null): string

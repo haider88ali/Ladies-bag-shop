@@ -12,6 +12,10 @@ import {
     Search,
     ChevronsLeft,
     FileText,
+    Receipt,
+    Image,
+    Quote,
+    Camera,
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -19,8 +23,12 @@ const navItems = [
     { name: 'Dashboard', href: 'admin.dashboard', icon: LayoutDashboard },
     { name: 'Products', href: 'admin.products.index', icon: Package },
     { name: 'Categories', href: 'admin.categories.index', icon: Tags },
+    { name: 'Banners', href: 'admin.banners.index', icon: Image },
+    { name: 'Testimonials', href: 'admin.testimonials.index', icon: Quote },
+    { name: 'Instagram Feed', href: 'admin.instagram-posts.index', icon: Camera },
     { name: 'Orders', href: 'admin.orders.index', icon: ShoppingCart },
     { name: 'Invoices', href: 'admin.invoices.index', icon: FileText },
+    { name: 'Expenses', href: 'admin.expenses.index', icon: Receipt },
     { name: 'Users', href: 'admin.users.index', icon: Users },
     { name: 'Settings', href: 'admin.settings.edit', icon: Settings },
 ];
@@ -28,7 +36,7 @@ const navItems = [
 export default function AdminLayout({ header, children }) {
     const { auth, flash, settings = {} } = usePage().props;
     const [collapsed, setCollapsed] = useState(false);
-    const storeName = settings.store_name || 'LUXE';
+    const storeName = settings.store_name || 'ZENUXRY';
 
     return (
         <div className="flex min-h-screen bg-[#f4f6fb]">
@@ -39,9 +47,7 @@ export default function AdminLayout({ header, children }) {
             >
                 <div className="flex h-16 items-center justify-between gap-2 px-5">
                     <Link href={route('admin.dashboard')} className="flex items-center gap-2 text-lg font-bold text-white">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500">
-                            <ShoppingBasket className="h-4.5 w-4.5" size={18} />
-                        </span>
+                        <img src="/images/logo.png" alt={storeName} className="h-9 w-9 shrink-0 rounded-full object-cover" />
                         {!collapsed && storeName}
                     </Link>
                     <button

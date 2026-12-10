@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
+        "build": "php artisan ziggy:generate resources/js/ziggy.js && vite build && vite build --ssr",
         "dev": "vite"
     },
     "devDependencies": {
@@ -18,7 +18,8 @@
         "react": "^18.2.0",
         "react-dom": "^18.2.0",
         "tailwindcss": "^4.3.2",
-        "vite": "^8.0.0"
+        "vite": "^8.0.0",
+        "ziggy-js": "^2.7.0"
     },
     "dependencies": {
         "@headlessui/react": "^2.2.10",

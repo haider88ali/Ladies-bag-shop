@@ -3,13 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Services\WhatsAppAi;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+use function Illuminate\Support\defer;
 
 class Product extends Model
 {
     protected $fillable = [
         'name', 'slug', 'description', 'price', 'original_price',
-        'category', 'category_id', 'color', 'color_variants', 'images',
+        'category', 'category_id', 'color', 'color_group', 'color_hex', 'color_variants', 'images',
         'stock', 'is_featured', 'is_new', 'on_sale',
         'rating', 'reviews_count',
     ];
@@ -21,11 +24,42 @@ class Product extends Model
                 $product->category = $product->categoryModel?->name ?? $product->category;
             }
         });
+
+        // Keep the WhatsApp AI's copy in step, after the response so a slow or offline API never holds up the shop.
+        // "updated" rather than "saved", because checkout's decrement('stock') only fires "updated".
+        $push = fn (Product $product) => defer(fn () => rescue(fn () => self::whatsAppAi()?->pushProduct($product->fresh() ?? $product)));
+
+        static::created($push);
+        static::updated(function (Product $product) use ($push) {
+            if ($product->wasChanged(['name', 'price', 'stock', 'color', 'category'])) {
+                $push($product);
+            }
+        });
+
+        static::deleted(function (Product $product) {
+            defer(fn () => rescue(fn () => self::whatsAppAi()?->pushRemoved($product)));
+        });
+    }
+
+    private static function whatsAppAi(): ?WhatsAppAi
+    {
+        $client = app(WhatsAppAi::class);
+
+        return $client->enabled() ? $client : null;
     }
 
     public function categoryModel(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'category_id');
+    }
+
+    public function colorSiblings()
+    {
+        if (! $this->color_group) {
+            return self::query()->whereRaw('0 = 1');
+        }
+
+        return self::where('color_group', $this->color_group)->where('id', '!=', $this->id);
     }
 
     protected $casts = [

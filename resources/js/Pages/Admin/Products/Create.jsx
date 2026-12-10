@@ -2,7 +2,7 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, useForm } from '@inertiajs/react';
 import ProductForm from './ProductForm';
 
-export default function Create({ categories }) {
+export default function Create({ categories, colorGroups }) {
     const { data, setData, post, processing, errors } = useForm({
         name: '',
         description: '',
@@ -10,6 +10,8 @@ export default function Create({ categories }) {
         original_price: '',
         category_id: '',
         color: '',
+        color_group: '',
+        color_hex: '',
         color_variants: [],
         images: [],
         stock: 10,
@@ -36,6 +38,7 @@ export default function Create({ categories }) {
                 onSubmit={submit}
                 submitLabel="Create Product"
                 categories={categories}
+                colorGroups={colorGroups}
             />
         </AdminLayout>
     );
