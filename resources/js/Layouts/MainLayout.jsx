@@ -128,10 +128,12 @@ export default function MainLayout({ children }) {
 
                 {searchOpen && (
                     <div className="border-t border-gray-200 bg-white py-4 px-4 sm:px-6 lg:px-8">
-                        <div className="max-w-2xl mx-auto relative">
-                            <input type="text" placeholder="Search for bags, collections..." className="w-full pl-12 pr-4 py-3 bg-cream border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary-light" autoFocus />
-                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-                        </div>
+                        <form action="/shop" method="get" className="max-w-2xl mx-auto relative">
+                            <input type="text" name="search" placeholder="Search for bags, collections..." className="w-full pl-12 pr-4 py-3 bg-cream border border-gray-200 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary-light" autoFocus />
+                            <button type="submit" className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                <Search size={18} />
+                            </button>
+                        </form>
                     </div>
                 )}
 

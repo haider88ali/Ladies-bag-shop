@@ -14,6 +14,11 @@ function initialCategory(categoryList) {
     return requested && categoryList.includes(requested) ? requested : 'All';
 }
 
+function initialSearch() {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('search') || '';
+}
+
 export default function Shop({ products = [], categories = [] }) {
     const { settings = {} } = usePage().props;
     const money = useMoney();
@@ -24,6 +29,7 @@ export default function Shop({ products = [], categories = [] }) {
     const [filterOpen, setFilterOpen] = useState(false);
     const [priceRange, setPriceRange] = useState([0, maxPrice]);
     const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+    const [searchQuery, setSearchQuery] = useState(initialSearch);
 
     const selectCategory = (cat) => {
         setSelectedCategory(cat);
@@ -33,6 +39,11 @@ export default function Shop({ products = [], categories = [] }) {
     let filtered = selectedCategory === 'All'
         ? products
         : products.filter((p) => p.category === selectedCategory);
+
+    if (searchQuery.trim()) {
+        const q = searchQuery.trim().toLowerCase();
+        filtered = filtered.filter((p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+    }
 
     filtered = filtered.filter((p) => p.price >= priceRange[0] && p.price <= priceRange[1]);
 
@@ -54,7 +65,14 @@ export default function Shop({ products = [], categories = [] }) {
                 <div className="max-w-[1800px] mx-auto px-5 sm:px-6 lg:px-8 py-10">
                     <p className="text-xs text-gray-400 uppercase tracking-wider mb-2">Home / Shop</p>
                     <h1 className="font-display text-4xl font-black text-gray-900 uppercase tracking-tight">Shop All Bags</h1>
-                    <p className="text-gray-500 mt-2">Discover our curated collection of {products.length} handcrafted bags</p>
+                    {searchQuery.trim() ? (
+                        <p className="text-gray-500 mt-2">
+                            {filtered.length} result{filtered.length === 1 ? '' : 's'} for &ldquo;{searchQuery}&rdquo;
+                            <button onClick={() => setSearchQuery('')} className="ml-3 text-primary underline">Clear</button>
+                        </p>
+                    ) : (
+                        <p className="text-gray-500 mt-2">Discover our curated collection of {products.length} handcrafted bags</p>
+                    )}
                 </div>
             </div>
 
