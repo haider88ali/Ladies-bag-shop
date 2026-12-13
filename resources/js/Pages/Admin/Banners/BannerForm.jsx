@@ -18,12 +18,29 @@ function Card({ title, children }) {
 
 export default function BannerForm({ data, setData, errors, processing, onSubmit, submitLabel }) {
     const isPromo = data.position === 'promo';
+    const isOffer = data.position === 'offer';
 
     return (
         <form onSubmit={onSubmit} className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Live preview */}
             <div className="lg:col-span-1">
-                {isPromo ? (
+                {isOffer ? (
+                    <div className="sticky top-24 overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5">
+                        <div className="relative bg-gray-100">
+                            {data.image ? (
+                                <img src={data.image} alt="" className="w-full h-auto" />
+                            ) : (
+                                <div className="flex aspect-[16/9] items-center justify-center text-sm text-gray-400">No image yet</div>
+                            )}
+                            <div className="absolute inset-x-0 bottom-0 p-5">
+                                <span className="inline-flex items-center gap-1.5 bg-primary-dark text-white px-4 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.15em]">
+                                    {data.cta_text || 'Shop Now'}
+                                </span>
+                            </div>
+                        </div>
+                        <p className="p-3 text-center text-[10px] uppercase tracking-wider text-gray-400">Shown full-width exactly as uploaded — only the button overlays it.</p>
+                    </div>
+                ) : isPromo ? (
                     <div className="sticky top-24 rounded-2xl p-6 shadow-sm ring-1 ring-black/5 text-center" style={{ backgroundColor: data.bg_color || '#F4E4E1' }}>
                         {data.tag && (
                             <p className="text-accent text-xs font-semibold uppercase tracking-[0.3em] mb-2">{data.tag}</p>
@@ -80,6 +97,18 @@ export default function BannerForm({ data, setData, errors, processing, onSubmit
                         </p>
                         <InputError message={errors.images} className="mt-2" />
                     </Card>
+                ) : isOffer ? (
+                    <Card title="Offer Banner Photo">
+                        <ImageDropzone
+                            images={data.image ? [data.image] : []}
+                            onChange={(images) => setData('image', images[images.length - 1] || '')}
+                            uploadRoute="admin.banners.upload-image"
+                        />
+                        <p className="mt-2 text-xs text-gray-400">
+                            Shown full-width/full-bleed with your title overlaid at the bottom — any photo works here.
+                        </p>
+                        <InputError message={errors.image} className="mt-2" />
+                    </Card>
                 ) : (
                     <Card title="Banner Photo">
                         <ImageDropzone
@@ -106,60 +135,80 @@ export default function BannerForm({ data, setData, errors, processing, onSubmit
                             >
                                 <option value="hero">Homepage Hero Slider</option>
                                 <option value="promo">Sale / Promo Strip</option>
+                                <option value="offer">Offer Banner (e.g. free gift)</option>
                             </select>
                             <InputError message={errors.position} className="mt-2" />
                         </div>
 
-                        <div>
-                            <AdminLabel htmlFor="tag" value="Tag (small label above title)" />
-                            <AdminInput
-                                id="tag"
-                                placeholder="e.g. New Collection 2026"
-                                value={data.tag || ''}
-                                onChange={(e) => setData('tag', e.target.value)}
-                            />
-                            <InputError message={errors.tag} className="mt-2" />
-                        </div>
-
-                        <div>
-                            <AdminLabel htmlFor="bg_color" value="Background Color" />
-                            <div className="flex items-center gap-2">
-                                <input
-                                    type="color"
-                                    value={data.bg_color || '#F4E4E1'}
-                                    onChange={(e) => setData('bg_color', e.target.value)}
-                                    className="h-9 w-9 shrink-0 cursor-pointer rounded-lg border border-gray-200 p-0.5"
-                                />
+                        {!isOffer && (
+                            <div>
+                                <AdminLabel htmlFor="tag" value="Tag (small label above title)" />
                                 <AdminInput
-                                    id="bg_color"
-                                    value={data.bg_color || ''}
-                                    onChange={(e) => setData('bg_color', e.target.value)}
+                                    id="tag"
+                                    placeholder="e.g. New Collection 2026"
+                                    value={data.tag || ''}
+                                    onChange={(e) => setData('tag', e.target.value)}
                                 />
+                                <InputError message={errors.tag} className="mt-2" />
                             </div>
-                            <InputError message={errors.bg_color} className="mt-2" />
-                        </div>
+                        )}
 
-                        <div className="sm:col-span-2">
-                            <AdminLabel htmlFor="title" value="Title" />
-                            <AdminInput
-                                id="title"
-                                placeholder="e.g. Bag Energy, Elevated"
-                                value={data.title}
-                                onChange={(e) => setData('title', e.target.value)}
-                            />
-                            <InputError message={errors.title} className="mt-2" />
-                        </div>
+                        {!isOffer && (
+                            <div>
+                                <AdminLabel htmlFor="bg_color" value="Background Color" />
+                                <div className="flex items-center gap-2">
+                                    <input
+                                        type="color"
+                                        value={data.bg_color || '#F4E4E1'}
+                                        onChange={(e) => setData('bg_color', e.target.value)}
+                                        className="h-9 w-9 shrink-0 cursor-pointer rounded-lg border border-gray-200 p-0.5"
+                                    />
+                                    <AdminInput
+                                        id="bg_color"
+                                        value={data.bg_color || ''}
+                                        onChange={(e) => setData('bg_color', e.target.value)}
+                                    />
+                                </div>
+                                <InputError message={errors.bg_color} className="mt-2" />
+                            </div>
+                        )}
 
-                        <div className="sm:col-span-2">
-                            <AdminLabel htmlFor="subtitle" value="Subtitle" />
-                            <AdminInput
-                                id="subtitle"
-                                placeholder="Short supporting line under the title"
-                                value={data.subtitle || ''}
-                                onChange={(e) => setData('subtitle', e.target.value)}
-                            />
-                            <InputError message={errors.subtitle} className="mt-2" />
-                        </div>
+                        {isOffer ? (
+                            <div className="sm:col-span-2">
+                                <AdminLabel htmlFor="title" value="Internal Label (optional, used as image alt text)" />
+                                <AdminInput
+                                    id="title"
+                                    placeholder="e.g. Free Silk Stole Offer"
+                                    value={data.title}
+                                    onChange={(e) => setData('title', e.target.value)}
+                                />
+                                <InputError message={errors.title} className="mt-2" />
+                            </div>
+                        ) : (
+                            <>
+                                <div className="sm:col-span-2">
+                                    <AdminLabel htmlFor="title" value="Title" />
+                                    <AdminInput
+                                        id="title"
+                                        placeholder="e.g. Bag Energy, Elevated"
+                                        value={data.title}
+                                        onChange={(e) => setData('title', e.target.value)}
+                                    />
+                                    <InputError message={errors.title} className="mt-2" />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <AdminLabel htmlFor="subtitle" value="Subtitle" />
+                                    <AdminInput
+                                        id="subtitle"
+                                        placeholder="Short supporting line under the title"
+                                        value={data.subtitle || ''}
+                                        onChange={(e) => setData('subtitle', e.target.value)}
+                                    />
+                                    <InputError message={errors.subtitle} className="mt-2" />
+                                </div>
+                            </>
+                        )}
 
                         <div>
                             <AdminLabel htmlFor="cta_text" value="Button Text" />

@@ -66,14 +66,15 @@ class BannerController extends Controller
     private function validateBanner(Request $request): array
     {
         $isPromo = $request->position === 'promo';
+        $isOffer = $request->position === 'offer';
 
         $data = $request->validate([
-            'position' => 'required|in:hero,promo',
+            'position' => 'required|in:hero,promo,offer',
             'image' => $isPromo ? 'nullable|string' : 'required|string',
             'images' => $isPromo ? 'required|array|min:1' : 'nullable|array',
             'images.*' => 'string',
             'tag' => 'nullable|string|max:100',
-            'title' => 'required|string|max:255',
+            'title' => $isOffer ? 'nullable|string|max:255' : 'required|string|max:255',
             'subtitle' => 'nullable|string|max:500',
             'cta_text' => 'nullable|string|max:50',
             'href' => 'nullable|string|max:255',
@@ -89,6 +90,7 @@ class BannerController extends Controller
             $data['images'] = null;
         }
 
+        $data['title'] = $data['title'] ?: 'Offer';
         $data['cta_text'] = $data['cta_text'] ?: 'Shop Now';
         $data['href'] = $data['href'] ?: '/shop';
         $data['bg_color'] = $data['bg_color'] ?: '#F4E4E1';

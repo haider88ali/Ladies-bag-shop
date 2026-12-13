@@ -25,6 +25,7 @@ Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'ind
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/shop', [ProductController::class, 'index'])->name('shop');
+Route::get('/shop/{category}', [ProductController::class, 'index'])->name('shop.category');
 Route::get('/product/{product:slug}', [ProductController::class, 'show'])->name('product.show');
 Route::get('/collections', [ProductController::class, 'index'])->name('collections');
 Route::get('/new-arrivals', [ProductController::class, 'index'])->name('new-arrivals');

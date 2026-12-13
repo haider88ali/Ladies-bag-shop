@@ -4,11 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(?string $category = null)
     {
         $products = Product::whereNotIn('category', Category::HIDDEN)
             ->latest()->latest('id')->get()
@@ -16,9 +17,14 @@ class ProductController extends Controller
 
         $categories = Category::whereNotIn('name', Category::HIDDEN)->orderBy('name')->pluck('name');
 
+        $initialCategory = $category
+            ? $categories->first(fn ($name) => Str::slug($name) === $category)
+            : null;
+
         return Inertia::render('Shop', [
             'products' => $products,
             'categories' => $categories,
+            'initialCategory' => $initialCategory,
         ]);
     }
 

@@ -15,6 +15,7 @@ class HomeController extends Controller
     {
         $banners = Banner::where('position', 'hero')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
         $promoBanner = Banner::where('position', 'promo')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->first();
+        $offerBanners = Banner::where('position', 'offer')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
         $testimonials = Testimonial::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
         $instagramPosts = InstagramPost::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
 
@@ -49,6 +50,7 @@ class HomeController extends Controller
             'categories' => $categories,
             'banners' => $banners,
             'promoBanner' => $promoBanner,
+            'offerBanners' => $offerBanners,
             'testimonials' => $testimonials,
             'instagramPosts' => $instagramPosts,
         ]);

@@ -8,6 +8,14 @@ import { useState, useEffect } from 'react';
 
 const BAGS = '/storage/products/gomila';
 
+function categorySlug(name) {
+    return name
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
 // Bag photos are shot on white, so each slide sits on a tint and the photos
 // use mix-blend-multiply to drop their white background into it.
 const heroSlides = [
@@ -53,7 +61,7 @@ const defaultTestimonials = [
 
 const trendingSearches = ['Woven Totes', 'Chain Crossbody'];
 
-export default function Home({ featuredProducts = [], newArrivals = [], categories = [], banners = [], promoBanner = null, testimonials: testimonialsProp = [], instagramPosts = [] }) {
+export default function Home({ featuredProducts = [], newArrivals = [], categories = [], banners = [], promoBanner = null, offerBanners = [], testimonials: testimonialsProp = [], instagramPosts = [] }) {
     const money = useMoney();
     const { settings: shopSettings = {} } = usePage().props;
     const [testimonialIdx, setTestimonialIdx] = useState(0);
@@ -215,6 +223,44 @@ export default function Home({ featuredProducts = [], newArrivals = [], categori
                 </div>
             </section>
 
+            {/* Offer Banners — admin-managed, e.g. "Free Matte Silk Stole" */}
+            {offerBanners.length > 0 && (
+                <section className="bg-white">
+                    {offerBanners.map((banner) => (
+                        <Link key={banner.id} href={banner.href || '/shop'} className="relative block">
+                            <img src={banner.image} alt={banner.title} className="w-full h-auto" />
+                            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+                                <span className="inline-flex items-center gap-2 bg-primary-dark text-white px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.2em] hover:bg-accent transition-colors">
+                                    {banner.cta_text || 'Shop Now'}
+                                </span>
+                            </div>
+                        </Link>
+                    ))}
+                </section>
+            )}
+
+            {/* Top Categories */}
+            <section className="py-20 bg-cream">
+                <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-14">
+                        <p className="text-gray-400 text-xs font-bold uppercase tracking-[0.3em] mb-2">Browse by</p>
+                        <h2 className="font-display text-4xl font-semibold text-gray-900 uppercase tracking-tight">Top Categories</h2>
+                    </div>
+                    <div className="grid grid-cols-2 lg:grid-cols-5 gap-5">
+                        {categories.map((cat) => (
+                            <Link key={cat.name} href={`/shop/${categorySlug(cat.name)}`} className="group relative aspect-[3/4] rounded-lg overflow-hidden">
+                                <img src={cat.image} alt={cat.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                                <div className="absolute bottom-0 inset-x-0 p-5">
+                                    <h3 className="font-display text-lg font-bold text-white">{cat.name}</h3>
+                                    <p className="text-xs text-gray-300 mt-1">{cat.count} Products</p>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             {/* New In, Almost Gone */}
             {newArrivals.length > 0 && (
                 <section className="py-20 bg-white">
@@ -237,28 +283,6 @@ export default function Home({ featuredProducts = [], newArrivals = [], categori
                     </div>
                 </section>
             )}
-
-            {/* Top Categories */}
-            <section className="py-20 bg-cream">
-                <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-14">
-                        <p className="text-gray-400 text-xs font-bold uppercase tracking-[0.3em] mb-2">Browse by</p>
-                        <h2 className="font-display text-4xl font-semibold text-gray-900 uppercase tracking-tight">Top Categories</h2>
-                    </div>
-                    <div className="grid grid-cols-2 lg:grid-cols-5 gap-5">
-                        {categories.map((cat) => (
-                            <Link key={cat.name} href="/shop" className="group relative aspect-[3/4] rounded-lg overflow-hidden">
-                                <img src={cat.image} alt={cat.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                                <div className="absolute bottom-0 inset-x-0 p-5">
-                                    <h3 className="font-display text-lg font-bold text-white">{cat.name}</h3>
-                                    <p className="text-xs text-gray-300 mt-1">{cat.count} Products</p>
-                                </div>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-            </section>
 
             {/* Popular Products */}
             <section className="py-20 bg-white">

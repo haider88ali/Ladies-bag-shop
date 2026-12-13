@@ -8,7 +8,8 @@ import { SlidersHorizontal, X, ChevronDown } from 'lucide-react';
 
 const PAGE_SIZE = 12;
 
-function initialCategory(categoryList) {
+function initialCategory(categoryList, serverCategory) {
+    if (serverCategory && categoryList.includes(serverCategory)) return serverCategory;
     if (typeof window === 'undefined') return 'All';
     const requested = new URLSearchParams(window.location.search).get('category');
     return requested && categoryList.includes(requested) ? requested : 'All';
@@ -19,12 +20,12 @@ function initialSearch() {
     return new URLSearchParams(window.location.search).get('search') || '';
 }
 
-export default function Shop({ products = [], categories = [] }) {
+export default function Shop({ products = [], categories = [], initialCategory: serverCategory = null }) {
     const { settings = {} } = usePage().props;
     const money = useMoney();
     const maxPrice = Math.ceil(Math.max(0, ...products.map((p) => Number(p.price))));
     const categoryList = ['All', ...categories];
-    const [selectedCategory, setSelectedCategory] = useState(() => initialCategory(categoryList));
+    const [selectedCategory, setSelectedCategory] = useState(() => initialCategory(categoryList, serverCategory));
     const [sortBy, setSortBy] = useState('featured');
     const [filterOpen, setFilterOpen] = useState(false);
     const [priceRange, setPriceRange] = useState([0, maxPrice]);
