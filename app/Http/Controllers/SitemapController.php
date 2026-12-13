@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Str;
 
 class SitemapController extends Controller
 {
@@ -20,6 +21,14 @@ class SitemapController extends Controller
             ['loc' => url('/privacy'), 'priority' => '0.2'],
         ];
 
+        $categories = Category::whereNotIn('name', Category::HIDDEN)
+            ->whereHas('products')
+            ->pluck('name')
+            ->map(fn ($name) => [
+                'loc' => url('/shop/'.Str::slug($name)),
+                'priority' => '0.7',
+            ]);
+
         $products = Product::whereNotIn('category', Category::HIDDEN)
             ->select('slug', 'updated_at')
             ->get()
@@ -29,7 +38,7 @@ class SitemapController extends Controller
                 'priority' => '0.8',
             ]);
 
-        $urls = collect($staticUrls)->concat($products);
+        $urls = collect($staticUrls)->concat($categories)->concat($products);
 
         $xml = view('sitemap', ['urls' => $urls])->render();
 
