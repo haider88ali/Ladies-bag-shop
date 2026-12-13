@@ -144,11 +144,18 @@ export default function ProductDetail({ product, related = [], colorSiblings = [
                                 </div>
                                 <span className="text-sm text-gray-500">({product.reviews_count} reviews)</span>
                             </div>
-                            <div className="flex items-center gap-3 mb-6">
-                                <span className="text-3xl font-bold text-primary-dark">{money(product.price)}</span>
-                                {product.original_price && <span className="text-xl text-gray-400 line-through">{money(product.original_price)}</span>}
-                                {product.discount > 0 && <span className="bg-accent text-white text-xs font-bold px-2.5 py-1 rounded-sm">-{product.discount}% OFF</span>}
+                            <div className="mb-6">
+                                <div className="flex items-center gap-3">
+                                    <span className="text-3xl font-bold text-primary-dark">{money(product.price)}</span>
+                                    {product.original_price && <span className="text-xl text-gray-400 line-through">{money(product.original_price)}</span>}
+                                    {product.discount > 0 && <span className="bg-accent text-white text-xs font-bold px-2.5 py-1 rounded-sm">-{product.discount}% OFF</span>}
+                                    {product.free_gift_text && <span className="bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-sm">🎁 FREE GIFT</span>}
+                                </div>
+                                {product.free_gift_text && (
+                                    <p className="text-sm text-emerald-600 font-medium mt-1">+ Free {product.free_gift_text}</p>
+                                )}
                             </div>
+
                             <p className="text-gray-600 leading-relaxed mb-8">{product.description}</p>
 
                             {/* Other colors — each is its own product page */}

@@ -383,6 +383,20 @@ export default function ProductForm({ data, setData, errors, processing, onSubmi
                             On Sale
                         </label>
                     </div>
+
+                    <div className="mt-6">
+                        <AdminLabel htmlFor="free_gift_text" value="Free Gift (optional)" />
+                        <AdminInput
+                            id="free_gift_text"
+                            placeholder="e.g. Free Silk Matte Scarf"
+                            value={data.free_gift_text || ''}
+                            onChange={(e) => setData('free_gift_text', e.target.value)}
+                        />
+                        <p className="mt-1 text-xs text-gray-400">
+                            Shown as a badge on the product card and product page. Leave blank for no gift.
+                        </p>
+                        <InputError message={errors.free_gift_text} className="mt-2" />
+                    </div>
                 </Card>
 
                 <Card title="Pricing Details">

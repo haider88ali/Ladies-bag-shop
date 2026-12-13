@@ -68,6 +68,7 @@ export default function ProductCard({ product }) {
                     {soldOut && <span className="bg-white text-gray-900 text-[10px] font-semibold uppercase tracking-[0.12em] px-2.5 py-1 rounded-full">Sold Out</span>}
                     {!soldOut && isNew && <span className="bg-primary-dark text-white text-[10px] font-semibold uppercase tracking-[0.12em] px-2.5 py-1 rounded-full">New</span>}
                     {!soldOut && discount > 0 && <span className="bg-accent text-white text-[10px] font-semibold uppercase tracking-[0.12em] px-2.5 py-1 rounded-full">-{discount}%</span>}
+                    {!soldOut && product.free_gift_text && <span className="bg-emerald-600 text-white text-[10px] font-semibold uppercase tracking-[0.12em] px-2.5 py-1 rounded-full">🎁 Free Gift</span>}
                 </div>
 
                 <button
@@ -107,6 +108,9 @@ export default function ProductCard({ product }) {
                     <span className={`text-sm font-semibold ${discount > 0 ? 'text-accent' : 'text-gray-900'}`}>{money(product.price)}</span>
                     {product.original_price && <span className="text-xs text-gray-400 line-through">{money(product.original_price)}</span>}
                 </div>
+                {product.free_gift_text && (
+                    <p className="text-[11px] text-emerald-600 font-medium mt-0.5">+ Free {product.free_gift_text}</p>
+                )}
                 {(colors.length > 0 || lowStock) && (
                     <div className="flex items-center justify-between gap-2 mt-2.5">
                         <div className="flex items-center gap-1.5">

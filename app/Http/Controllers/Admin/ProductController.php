@@ -106,6 +106,7 @@ class ProductController extends Controller
             'is_featured' => 'boolean',
             'is_new' => 'boolean',
             'on_sale' => 'boolean',
+            'free_gift_text' => 'nullable|string|max:100',
             'rating' => 'nullable|integer|min:1|max:5',
             'reviews_count' => 'nullable|integer|min:0',
         ]);

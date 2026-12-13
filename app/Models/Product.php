@@ -13,7 +13,7 @@ class Product extends Model
     protected $fillable = [
         'name', 'slug', 'description', 'price', 'original_price',
         'category', 'category_id', 'color', 'color_group', 'color_hex', 'color_variants', 'images',
-        'stock', 'is_featured', 'is_new', 'on_sale',
+        'stock', 'is_featured', 'is_new', 'on_sale', 'free_gift_text',
         'rating', 'reviews_count',
     ];
 

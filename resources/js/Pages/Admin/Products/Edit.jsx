@@ -18,6 +18,7 @@ export default function Edit({ product, categories, colorGroups }) {
         is_featured: !!product.is_featured,
         is_new: !!product.is_new,
         on_sale: !!product.on_sale,
+        free_gift_text: product.free_gift_text || '',
         rating: product.rating ?? 5,
         reviews_count: product.reviews_count ?? 0,
     });
