@@ -18,13 +18,13 @@ class HomeController extends Controller
         $testimonials = Testimonial::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
         $instagramPosts = InstagramPost::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
 
-        // Newest first, same order as the shop page.
+        // Lower home_sort_order shows first; newest first among ties.
         $featured = Product::where('is_featured', true)->whereNotIn('category', Category::HIDDEN)
-            ->latest()->latest('id')->limit(8)->get()
+            ->orderBy('home_sort_order')->latest()->latest('id')->limit(8)->get()
             ->map(fn ($p) => array_merge($p->toArray(), ['discount' => $p->discount_percentage]));
 
         $newArrivals = Product::where('is_new', true)->whereNotIn('category', Category::HIDDEN)
-            ->latest()->latest('id')->limit(8)->get()
+            ->orderBy('home_sort_order')->latest()->latest('id')->limit(8)->get()
             ->map(fn ($p) => array_merge($p->toArray(), ['discount' => $p->discount_percentage]));
 
         $categories = Category::withCount('products')

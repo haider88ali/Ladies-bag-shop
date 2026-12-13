@@ -19,6 +19,7 @@ export default function Create({ categories, colorGroups }) {
         is_new: false,
         on_sale: false,
         free_gift_text: '',
+        home_sort_order: 0,
         rating: 5,
         reviews_count: 0,
     });

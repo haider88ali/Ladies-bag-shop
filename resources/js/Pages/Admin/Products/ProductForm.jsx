@@ -384,6 +384,22 @@ export default function ProductForm({ data, setData, errors, processing, onSubmi
                         </label>
                     </div>
 
+                    {(data.is_featured || data.is_new) && (
+                        <div className="mt-6">
+                            <AdminLabel htmlFor="home_sort_order" value="Homepage Order (lower shows first)" />
+                            <AdminInput
+                                id="home_sort_order"
+                                type="number"
+                                value={data.home_sort_order ?? 0}
+                                onChange={(e) => setData('home_sort_order', e.target.value)}
+                            />
+                            <p className="mt-1 text-xs text-gray-400">
+                                Controls this product's position within the Featured / New Arrivals rows on the home page. Products with the same order fall back to newest first.
+                            </p>
+                            <InputError message={errors.home_sort_order} className="mt-2" />
+                        </div>
+                    )}
+
                     <div className="mt-6">
                         <AdminLabel htmlFor="free_gift_text" value="Free Gift (optional)" />
                         <AdminInput

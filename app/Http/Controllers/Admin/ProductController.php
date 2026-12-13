@@ -40,6 +40,7 @@ class ProductController extends Controller
         $data['slug'] = $this->uniqueSlug($data['name']);
         $data['category'] = Category::find($data['category_id'])->name;
         $data['color_group'] = $this->resolveColorGroup($data['color_group'], $data['name'], $data['color']);
+        $data['home_sort_order'] = $data['home_sort_order'] ?? 0;
 
         Product::create($data);
 
@@ -60,6 +61,7 @@ class ProductController extends Controller
         $data = $this->validateProduct($request, $product->id);
         $data['category'] = Category::find($data['category_id'])->name;
         $data['color_group'] = $this->resolveColorGroup($data['color_group'], $data['name'], $data['color']);
+        $data['home_sort_order'] = $data['home_sort_order'] ?? 0;
 
         if ($data['name'] !== $product->name) {
             $data['slug'] = $this->uniqueSlug($data['name'], $product->id);
@@ -106,6 +108,7 @@ class ProductController extends Controller
             'is_featured' => 'boolean',
             'is_new' => 'boolean',
             'on_sale' => 'boolean',
+            'home_sort_order' => 'nullable|integer',
             'free_gift_text' => 'nullable|string|max:100',
             'features' => 'nullable|array',
             'features.*' => 'string|max:255',
