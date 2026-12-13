@@ -20,11 +20,11 @@ class HomeController extends Controller
 
         // Lower home_sort_order shows first; newest first among ties.
         $featured = Product::where('is_featured', true)->whereNotIn('category', Category::HIDDEN)
-            ->orderBy('home_sort_order')->latest()->latest('id')->limit(8)->get()
+            ->orderBy('home_sort_order')->latest()->latest('id')->limit(12)->get()
             ->map(fn ($p) => array_merge($p->toArray(), ['discount' => $p->discount_percentage]));
 
         $newArrivals = Product::where('is_new', true)->whereNotIn('category', Category::HIDDEN)
-            ->orderBy('home_sort_order')->latest()->latest('id')->limit(8)->get()
+            ->orderBy('home_sort_order')->latest()->latest('id')->limit(12)->get()
             ->map(fn ($p) => array_merge($p->toArray(), ['discount' => $p->discount_percentage]));
 
         $categories = Category::withCount('products')
