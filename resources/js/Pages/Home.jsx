@@ -59,8 +59,6 @@ const defaultTestimonials = [
     { name: 'Jessica L.', text: 'ZENUXRY has become my go-to for all things bags. The craftsmanship is unmatched and their customer service is exceptional.', rating: 5, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop' },
 ];
 
-const trendingSearches = ['Woven Totes', 'Chain Crossbody'];
-
 export default function Home({ featuredProducts = [], newArrivals = [], categories = [], banners = [], promoBanner = null, offerBanners = [], testimonials: testimonialsProp = [], instagramPosts = [] }) {
     const money = useMoney();
     const { settings: shopSettings = {} } = usePage().props;
@@ -192,9 +190,9 @@ export default function Home({ featuredProducts = [], newArrivals = [], categori
                         <Search size={13} /> Trending Now
                     </span>
                     <div className="flex flex-wrap gap-2">
-                        {trendingSearches.map((term) => (
-                            <Link key={term} href={`/shop?category=${encodeURIComponent(term)}`} className="px-4 py-1.5 rounded-full border border-gray-200 text-xs font-semibold text-gray-700 hover:border-primary-dark hover:text-primary-dark transition-colors">
-                                {term}
+                        {categories.map((cat) => (
+                            <Link key={cat.name} href={`/shop/${categorySlug(cat.name)}`} className="px-4 py-1.5 rounded-full border border-gray-200 text-xs font-semibold text-gray-700 hover:border-primary-dark hover:text-primary-dark transition-colors">
+                                {cat.name}
                             </Link>
                         ))}
                     </div>
