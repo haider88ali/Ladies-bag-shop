@@ -13,7 +13,7 @@ class Product extends Model
     protected $fillable = [
         'name', 'slug', 'description', 'price', 'original_price',
         'category', 'category_id', 'color', 'color_group', 'color_hex', 'color_variants', 'images',
-        'stock', 'is_featured', 'is_new', 'on_sale', 'free_gift_text',
+        'stock', 'is_featured', 'is_new', 'on_sale', 'free_gift_text', 'features',
         'rating', 'reviews_count',
     ];
 
@@ -65,6 +65,7 @@ class Product extends Model
     protected $casts = [
         'images' => 'array',
         'color_variants' => 'array',
+        'features' => 'array',
         'price' => 'decimal:2',
         'original_price' => 'decimal:2',
         'is_featured' => 'boolean',

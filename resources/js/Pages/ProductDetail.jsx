@@ -59,14 +59,6 @@ export default function ProductDetail({ product, related = [], colorSiblings = [
         });
     };
 
-    const features = [
-        'Premium full-grain Italian leather',
-        'Gold-tone hardware accents',
-        'Interior zip pocket & two slip pockets',
-        'Detachable crossbody strap',
-        'Dust bag included',
-    ];
-
     const seoKeywords = [product.name, product.category, product.color].filter(Boolean).join(', ');
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -237,22 +229,13 @@ export default function ProductDetail({ product, related = [], colorSiblings = [
                     {/* Tabs */}
                     <div className="mt-16 border-t border-gray-100 pt-12">
                         <div className="flex gap-8 border-b border-gray-200 mb-8">
-                            {['description', 'features', 'reviews'].map((tab) => (
+                            {['description', 'reviews'].map((tab) => (
                                 <button key={tab} onClick={() => setActiveTab(tab)} className={`pb-4 text-sm font-semibold uppercase tracking-wider transition-colors border-b-2 ${activeTab === tab ? 'text-primary-dark border-primary' : 'text-gray-400 border-transparent hover:text-gray-600'}`}>
                                     {tab}
                                 </button>
                             ))}
                         </div>
                         {activeTab === 'description' && <p className="text-gray-600 leading-relaxed max-w-3xl">{product.description}</p>}
-                        {activeTab === 'features' && (
-                            <ul className="space-y-3 max-w-xl">
-                                {features.map((f, i) => (
-                                    <li key={i} className="flex items-start gap-3 text-gray-600">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-primary-dark mt-2 shrink-0" />{f}
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
                         {activeTab === 'reviews' && <p className="text-gray-500">{product.reviews_count} reviews — {product.rating}.0 average rating</p>}
                     </div>
                 </div>

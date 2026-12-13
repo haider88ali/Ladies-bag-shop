@@ -39,7 +39,7 @@ class ProductController extends Controller
         $data = $this->validateProduct($request);
         $data['slug'] = $this->uniqueSlug($data['name']);
         $data['category'] = Category::find($data['category_id'])->name;
-        $data['color_group'] = $data['color_group'] ? Str::slug($data['color_group']) : null;
+        $data['color_group'] = $this->resolveColorGroup($data['color_group'], $data['name'], $data['color']);
 
         Product::create($data);
 
@@ -59,7 +59,7 @@ class ProductController extends Controller
     {
         $data = $this->validateProduct($request, $product->id);
         $data['category'] = Category::find($data['category_id'])->name;
-        $data['color_group'] = $data['color_group'] ? Str::slug($data['color_group']) : null;
+        $data['color_group'] = $this->resolveColorGroup($data['color_group'], $data['name'], $data['color']);
 
         if ($data['name'] !== $product->name) {
             $data['slug'] = $this->uniqueSlug($data['name'], $product->id);
@@ -107,9 +107,26 @@ class ProductController extends Controller
             'is_new' => 'boolean',
             'on_sale' => 'boolean',
             'free_gift_text' => 'nullable|string|max:100',
+            'features' => 'nullable|array',
+            'features.*' => 'string|max:255',
             'rating' => 'nullable|integer|min:1|max:5',
             'reviews_count' => 'nullable|integer|min:0',
         ]);
+    }
+
+    private function resolveColorGroup(?string $colorGroup, string $name, string $color): ?string
+    {
+        if ($colorGroup) {
+            return Str::slug($colorGroup);
+        }
+
+        // e.g. "Reina Croc Handbag – Maroon" + color "Maroon" -> "reina-croc-handbag",
+        // regardless of where/how the color appears in the name, so every color
+        // of the same bag resolves to the same group.
+        $withoutColor = str_ireplace($color, '', $name);
+        $withoutColor = trim($withoutColor, " -–—:|(),\t\n\r\0\x0B");
+
+        return $withoutColor !== '' ? Str::slug($withoutColor) : null;
     }
 
     private function existingColorGroups()

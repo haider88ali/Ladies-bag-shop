@@ -236,7 +236,7 @@ export default function ProductForm({ data, setData, errors, processing, onSubmi
                                 ))}
                             </datalist>
                             <p className="mt-1 text-xs text-gray-400">
-                                If this bag comes in other colors as separate products, give each one the same group name here. Customers will see the colors as swatches and can switch between them.
+                                If this bag comes in other colors as separate products, give each one the same group name here. Customers will see the colors as swatches and can switch between them. Leave blank to auto-generate from the product name and color (e.g. "Reina Croc Handbag – Maroon" becomes "reina-croc-handbag").
                             </p>
                             <InputError message={errors.color_group} className="mt-2" />
                         </div>
