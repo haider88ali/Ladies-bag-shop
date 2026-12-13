@@ -100,28 +100,40 @@ export default function ProductDetail({ product, related = [], colorSiblings = [
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                         {/* Images */}
-                        <div className="flex gap-4">
+                        <div>
+                            <div className="flex gap-4">
+                                {images.length > 1 && (
+                                    <div className="hidden sm:flex flex-col gap-3">
+                                        {images.map((img, i) => (
+                                            <button key={i} onClick={() => selectImage(i)} className={`w-20 h-24 rounded-xl overflow-hidden border-2 transition-all ${i === selectedImage ? 'border-primary' : 'border-transparent opacity-60 hover:opacity-100'}`}>
+                                                <img src={img} alt="" className="w-full h-full object-cover" />
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                                <div
+                                    className="flex-1 aspect-[3/4] rounded-2xl overflow-hidden bg-blush cursor-zoom-in"
+                                    onMouseMove={handleImageMouseMove}
+                                    onMouseLeave={resetZoom}
+                                >
+                                    <img
+                                        src={images[selectedImage] || images[0]}
+                                        alt={product.name}
+                                        style={zoomStyle}
+                                        className="w-full h-full object-cover transition-transform duration-150 ease-out will-change-transform"
+                                    />
+                                </div>
+                            </div>
+
                             {images.length > 1 && (
-                                <div className="hidden sm:flex flex-col gap-3">
+                                <div className="flex sm:hidden gap-3 mt-4 overflow-x-auto pb-1">
                                     {images.map((img, i) => (
-                                        <button key={i} onClick={() => selectImage(i)} className={`w-20 h-24 rounded-xl overflow-hidden border-2 transition-all ${i === selectedImage ? 'border-primary' : 'border-transparent opacity-60 hover:opacity-100'}`}>
+                                        <button key={i} onClick={() => selectImage(i)} className={`shrink-0 w-16 h-20 rounded-xl overflow-hidden border-2 transition-all ${i === selectedImage ? 'border-primary' : 'border-transparent opacity-60'}`}>
                                             <img src={img} alt="" className="w-full h-full object-cover" />
                                         </button>
                                     ))}
                                 </div>
                             )}
-                            <div
-                                className="flex-1 aspect-[3/4] rounded-2xl overflow-hidden bg-blush cursor-zoom-in"
-                                onMouseMove={handleImageMouseMove}
-                                onMouseLeave={resetZoom}
-                            >
-                                <img
-                                    src={images[selectedImage] || images[0]}
-                                    alt={product.name}
-                                    style={zoomStyle}
-                                    className="w-full h-full object-cover transition-transform duration-150 ease-out will-change-transform"
-                                />
-                            </div>
                         </div>
 
                         {/* Details */}
