@@ -13,4 +13,4 @@ Disallow: /verify-email
 Disallow: /email/verification-notification
 Disallow: /pay/
 
-Sitemap: /sitemap.xml
+Sitemap: https://zenuxry.com/sitemap.xml
