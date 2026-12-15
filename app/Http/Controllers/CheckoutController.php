@@ -3,13 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\IdentifiesCart;
-use App\Mail\OrderPlaced;
+use App\Services\OrderNotifier;
 use App\Models\CartItem;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Setting;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 
@@ -94,7 +93,7 @@ class CheckoutController extends Controller
         CartItem::where($this->cartOwner($request))->delete();
 
         $order->load('items.product');
-        rescue(fn () => Mail::to($order->user->email ?? $order->email)->send(new OrderPlaced($order)));
+        OrderNotifier::placed($order);
 
         if ($order->guest_token) {
             return redirect()->route('orders.guest-show', ['order' => $order, 'token' => $order->guest_token])
