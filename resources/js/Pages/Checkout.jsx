@@ -2,6 +2,7 @@ import MainLayout from '../Layouts/MainLayout';
 import Seo from '../Components/Seo';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { useMoney } from '../utils/money';
+import { shippingFor } from '../utils/shipping';
 import { useState } from 'react';
 import { Lock, CreditCard, Banknote, ChevronRight } from 'lucide-react';
 
@@ -21,7 +22,8 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
     const subtotal = cartItems.reduce((s, i) => s + i.product.price * i.quantity, 0);
     const { settings = {}, auth } = usePage().props;
     const isGuest = !auth?.user;
-    const shipping = subtotal >= Number(settings.free_shipping_threshold ?? 0) ? 0 : Number(settings.shipping_fee ?? 0);
+    const cityEntered = activeForm.data.city.trim() !== '';
+    const shipping = cityEntered ? shippingFor(activeForm.data.city, settings) : 0;
     const total = subtotal + shipping;
 
     const primaryImage = (product) => {
@@ -230,8 +232,11 @@ export default function Checkout({ cartItems = [], stripeKey, paypalClientId }) 
                                 <div className="flex justify-between"><span className="text-gray-500">Subtotal</span><span>{money(subtotal)}</span></div>
                                 <div className="flex justify-between">
                                     <span className="text-gray-500">Shipping</span>
-                                    <span className={shipping === 0 ? 'text-green-600 font-semibold' : ''}>{shipping === 0 ? 'FREE' : money(shipping)}</span>
+                                    {cityEntered
+                                        ? <span className={shipping === 0 ? 'text-green-600 font-semibold' : ''}>{shipping === 0 ? 'FREE' : money(shipping)}</span>
+                                        : <span className="text-gray-400 text-xs">Enter your city</span>}
                                 </div>
+                                <p className="text-[11px] text-gray-400">Free delivery in Lahore &middot; {money(Number(settings.shipping_fee ?? 200))} delivery charge for other cities.</p>
                                 <div className="border-t border-gray-100 pt-3 flex justify-between font-bold text-lg">
                                     <span>Total</span>
                                     <span className="text-primary-dark">{money(total)}</span>

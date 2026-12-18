@@ -10,7 +10,6 @@ export default function Edit({ settings }) {
         store_name: settings.store_name,
         promo_text: settings.promo_text,
         currency_symbol: settings.currency_symbol,
-        free_shipping_threshold: settings.free_shipping_threshold,
         shipping_fee: settings.shipping_fee,
         whatsapp_number: settings.whatsapp_number,
         meta_description: settings.meta_description,
@@ -73,20 +72,9 @@ export default function Edit({ settings }) {
                         <InputError message={errors.currency_symbol} className="mt-2" />
                     </div>
 
-                    <div>
-                        <AdminLabel htmlFor="free_shipping_threshold" value="Free Shipping Over" />
-                        <AdminInput
-                            id="free_shipping_threshold"
-                            type="number"
-                            step="0.01"
-                            value={data.free_shipping_threshold}
-                            onChange={(e) => setData('free_shipping_threshold', e.target.value)}
-                        />
-                        <InputError message={errors.free_shipping_threshold} className="mt-2" />
-                    </div>
 
                     <div>
-                        <AdminLabel htmlFor="shipping_fee" value="Shipping Fee" />
+                        <AdminLabel htmlFor="shipping_fee" value="Delivery Charge for Cities Outside Lahore (Lahore is free)" />
                         <AdminInput
                             id="shipping_fee"
                             type="number"

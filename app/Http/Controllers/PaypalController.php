@@ -7,7 +7,7 @@ use App\Services\OrderNotifier;
 use App\Models\CartItem;
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Models\Setting;
+use App\Support\Shipping;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -71,7 +71,7 @@ class PaypalController extends Controller
         }
 
         $total = $cartItems->sum(fn($item) => $item->product->price * $item->quantity);
-        $shipping = $total >= (float) Setting::get('free_shipping_threshold', 10000) ? 0 : (float) Setting::get('shipping_fee', 250);
+        $shipping = Shipping::fee($request->city);
 
         $order = Order::create([
             'order_number' => 'ZENUXRY-' . strtoupper(Str::random(8)),

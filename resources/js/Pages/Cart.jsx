@@ -16,8 +16,7 @@ export default function Cart({ cartItems = [] }) {
 
     const subtotal = cartItems.reduce((s, i) => s + i.product.price * i.quantity, 0);
     const { settings = {} } = usePage().props;
-    const shipping = subtotal >= Number(settings.free_shipping_threshold ?? 0) ? 0 : Number(settings.shipping_fee ?? 0);
-    const total = subtotal + shipping;
+    const total = subtotal;
 
     const primaryImage = (product) => {
         return product.images?.[0] || 'https://placehold.co/200x200/F5E6D8/8B5E3C?text=' + encodeURIComponent(product.name);
@@ -76,8 +75,6 @@ export default function Cart({ cartItems = [] }) {
                                 <h3 className="font-display text-xl font-black text-gray-900 uppercase tracking-tight mb-6">Order Summary</h3>
                                 <div className="space-y-3 text-sm">
                                     <div className="flex justify-between"><span className="text-gray-500">Subtotal</span><span className="font-semibold">{money(subtotal)}</span></div>
-                                    <div className="flex justify-between"><span className="text-gray-500">Shipping</span><span className="font-semibold">{shipping === 0 ? 'Free' : money(shipping)}</span></div>
-                                    {shipping === 0 && <p className="text-xs text-green-600">You qualify for free shipping!</p>}
                                 </div>
                                 <div className="border-t border-gray-100 my-6" />
                                 <div className="flex justify-between text-lg font-bold mb-6">

@@ -8,7 +8,7 @@ const sections = [
     },
     {
         title: 'Shipping & Delivery',
-        body: 'Orders are typically processed within 1–3 business days and delivered within 3–7 business days depending on your location within Pakistan. Shipping fees, if any, are shown at checkout. Delivery timelines are estimates and may vary due to courier delays or circumstances beyond our control.',
+        body: 'Orders are typically processed within 1–3 business days and delivered within 3–7 business days depending on your location within Pakistan. Delivery within Lahore is free. If you enter a city other than Lahore at checkout, delivery charges will be added to your order total. The charges are shown in your order summary before you place the order. Delivery timelines are estimates and may vary due to courier delays or circumstances beyond our control.',
     },
     {
         title: 'Returns & Exchanges',
