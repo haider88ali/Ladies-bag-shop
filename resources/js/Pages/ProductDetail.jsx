@@ -67,11 +67,36 @@ export default function ProductDetail({ product, related = [], colorSiblings = [
         description: product.description,
         image: baseImages,
         category: product.category,
+        sku: String(product.id),
+        brand: { '@type': 'Brand', name: settings.store_name || 'ZENUXRY' },
         offers: {
             '@type': 'Offer',
+            url: typeof window !== 'undefined' ? window.location.href.split('?')[0] : undefined,
             priceCurrency: 'PKR',
             price: product.price,
+            itemCondition: 'https://schema.org/NewCondition',
             availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            // Free inside Lahore; the flat fee applies to every other city (Google can't express a per-city rule).
+            shippingDetails: {
+                '@type': 'OfferShippingDetails',
+                shippingRate: {
+                    '@type': 'MonetaryAmount',
+                    value: Number(settings.shipping_fee ?? 200),
+                    currency: 'PKR',
+                },
+                shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PK' },
+                deliveryTime: {
+                    '@type': 'ShippingDeliveryTime',
+                    handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
+                    transitTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 7, unitCode: 'DAY' },
+                },
+            },
+            hasMerchantReturnPolicy: {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: 'PK',
+                returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                merchantReturnDays: 7,
+            },
         },
         ...(product.reviews_count > 0 && {
             aggregateRating: {
