@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { ShoppingBag, Heart, Search, Menu, X, User, LogIn, Package, LogOut, LayoutDashboard, Truck, Banknote } from 'lucide-react';
 import Toast from '../Components/Toast';
+import BrandLogo from '../Components/BrandLogo';
 import CartDrawer from '../Components/CartDrawer';
 
 export default function MainLayout({ children }) {
@@ -71,10 +72,8 @@ export default function MainLayout({ children }) {
                             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
                         </button>
 
-                        <Link href="/" className="flex-shrink-0">
-                            <h1 className="font-display text-2xl font-black text-primary-dark tracking-tight uppercase">
-                                {storeName}
-                            </h1>
+                        <Link href="/" className="flex-shrink-0" aria-label={storeName}>
+                            <h1><BrandLogo name={storeName} /></h1>
                         </Link>
 
                         <nav className="hidden lg:flex items-center gap-8">

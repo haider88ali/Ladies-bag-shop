@@ -12,6 +12,7 @@
     --color-gold: #171717;
     --font-display: 'Inter', sans-serif;
     --font-body: 'Inter', sans-serif;
+    --font-brand: 'Cormorant Garamond', Georgia, serif;
     --animate-slide-in: slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     --animate-marquee: marquee 22s linear infinite;
 }
