@@ -72,7 +72,7 @@ export default function MainLayout({ children }) {
                         </button>
 
                         <Link href="/" className="flex-shrink-0">
-                            <h1 className="font-display text-2xl font-black text-primary-dark tracking-tight uppercase">
+                            <h1 className="font-brand text-2xl font-bold text-primary-dark tracking-[0.12em] uppercase">
                                 {storeName}
                             </h1>
                         </Link>
